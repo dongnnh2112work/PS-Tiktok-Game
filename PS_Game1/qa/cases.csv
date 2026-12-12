@@ -1,0 +1,25 @@
+id,target,type,utterance,first_letter_expected,keyword_expected
+01,P,initial_known,Phát tài phát lộc,1,1
+02,P,initial_new,Phồn vinh cả năm,1,0
+03,P,middle,Chúc nhà mình phát tài,0,1
+04,P,wrong,An khang thịnh vượng,0,0
+05,S,initial_known,Sung túc quanh năm,1,1
+06,S,initial_new,Sự nghiệp thăng hoa,1,0
+07,S,middle,Chúc ông bà sức khỏe,0,1
+08,S,wrong,Tiền vào như nước,0,0
+09,T,initial_known,Tiền vào như nước,1,1
+10,T,initial_new,Thành công rực rỡ,1,0
+11,T,middle,Chúc cả nhà tấn tới,0,1
+12,T,wrong,May mắn cả năm,0,0
+13,A,initial_known,An khang thịnh vượng,1,1
+14,A,initial_new,Ai cũng vui tươi,1,0
+15,A,middle,Chúc gia đình bình an,0,1
+16,A,wrong,Ấm no hạnh phúc,0,0
+17,M,initial_known,May mắn đầu năm,1,1
+18,M,initial_new,Mọi điều như ý,1,0
+19,M,middle,Chúc cả nhà mạnh khỏe,0,1
+20,M,wrong,Sung túc cả năm,0,0
+21,P,silence,,0,0
+22,S,noise,,0,0
+23,T,repeated,Tài tài tài lộc,1,1
+24,P,non_wish,Phở bò ngon quá,1,0

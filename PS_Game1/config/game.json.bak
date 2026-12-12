@@ -1,0 +1,40 @@
+{
+  "durationSec": 15,
+  "roundSec": 5,
+  "debugOrder": [
+    "P",
+    "S",
+    "T"
+  ],
+  "secondOrder": [
+    "A",
+    "M",
+    "P"
+  ],
+  "keywords": {
+    "P": [
+      "phát",
+      "phúc",
+      "phú"
+    ],
+    "S": [
+      "sức",
+      "sung",
+      "sống"
+    ],
+    "T": [
+      "tài",
+      "tiền",
+      "tấn"
+    ],
+    "A": [
+      "an"
+    ],
+    "M": [
+      "may",
+      "mạnh",
+      "mừng"
+    ]
+  },
+  "maxEnvelopes": 6
+}

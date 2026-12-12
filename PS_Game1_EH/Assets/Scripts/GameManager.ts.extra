@@ -1,0 +1,23 @@
+[
+  {
+    "guid": {
+      "a": "7dc95199-7530-476f-58ee-893a80fc9c6d",
+      "b": ""
+    },
+    "extraType": "ResItemJSScript",
+    "name": "GameManager",
+    "version": "0.1.0",
+    "authorizationInfo": "",
+    "extendedInfo": {
+      "isVisibleInInspector": true,
+      "hideInPanel": false,
+      "expandInPanel": false
+    },
+    "objGuid": "",
+    "resourceFilePath": "/var/folders/yn/q16_rvgd0pj00sxn2y_3tmyc0000gn/T/eh-source-oPKdDR/GameManager.ts",
+    "references": [],
+    "scriptAnnotation": [],
+    "needCompile": true,
+    "isUserScript": true
+  }
+]

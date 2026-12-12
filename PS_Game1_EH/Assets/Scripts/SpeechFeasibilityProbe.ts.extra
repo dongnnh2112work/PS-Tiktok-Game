@@ -1,0 +1,23 @@
+[
+  {
+    "guid": {
+      "a": "75539f5f-3d4d-3969-4b9a-c137a1710829",
+      "b": ""
+    },
+    "extraType": "ResItemJSScript",
+    "name": "SpeechFeasibilityProbe",
+    "version": "0.1.0",
+    "authorizationInfo": "",
+    "extendedInfo": {
+      "isVisibleInInspector": true,
+      "hideInPanel": false,
+      "expandInPanel": false
+    },
+    "objGuid": "",
+    "resourceFilePath": "/var/folders/yn/q16_rvgd0pj00sxn2y_3tmyc0000gn/T/eh-source-6w5jHB/SpeechFeasibilityProbe.ts",
+    "references": [],
+    "scriptAnnotation": [],
+    "needCompile": true,
+    "isUserScript": true
+  }
+]

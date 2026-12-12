@@ -1,0 +1,32 @@
+[
+  {
+    "guid": {
+      "a": "50181f8b-fbc5-d58d-6f51-6ea8f46e3da5",
+      "b": ""
+    },
+    "extraType": "ResItemPNGImage",
+    "name": "active",
+    "version": "0.2.0",
+    "rttiType": "Texture",
+    "authorizationInfo": "",
+    "extendedInfo": {
+      "isVisibleInInspector": true,
+      "hideInPanel": false,
+      "expandInPanel": false
+    },
+    "compressionType": 0,
+    "compressQuality": 0,
+    "compressMaxResolution": 512,
+    "enableMipmap": false,
+    "filterMin": 1,
+    "filterMag": 1,
+    "filterMipmap": 0,
+    "wrapModeS": 0,
+    "wrapModeT": 0,
+    "wrapModeR": 0,
+    "premultiplyAlpha": false,
+    "objGuid": "",
+    "resourceFilePath": "/Users/elyx/Downloads/Redder/PS_Game1_EH/Assets/Textures/active.png",
+    "references": []
+  }
+]

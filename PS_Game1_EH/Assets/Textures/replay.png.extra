@@ -1,0 +1,32 @@
+[
+  {
+    "guid": {
+      "a": "8fdff4dd-b41b-c1e3-8c71-42845e72cd83",
+      "b": ""
+    },
+    "extraType": "ResItemPNGImage",
+    "name": "replay",
+    "version": "0.2.0",
+    "rttiType": "Texture",
+    "authorizationInfo": "",
+    "extendedInfo": {
+      "isVisibleInInspector": true,
+      "hideInPanel": false,
+      "expandInPanel": false
+    },
+    "compressionType": 0,
+    "compressQuality": 0,
+    "compressMaxResolution": 512,
+    "enableMipmap": false,
+    "filterMin": 1,
+    "filterMag": 1,
+    "filterMipmap": 0,
+    "wrapModeS": 0,
+    "wrapModeT": 0,
+    "wrapModeR": 0,
+    "premultiplyAlpha": false,
+    "objGuid": "",
+    "resourceFilePath": "/Users/elyx/Downloads/Redder/PS_Game1_EH/Assets/Textures/replay.png",
+    "references": []
+  }
+]

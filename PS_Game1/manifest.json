@@ -1,0 +1,92 @@
+[
+  {
+    "file": "active.png",
+    "width": 144,
+    "height": 144,
+    "bytes": 4718
+  },
+  {
+    "file": "brand_temp.png",
+    "width": 160,
+    "height": 96,
+    "bytes": 3300
+  },
+  {
+    "file": "clock.png",
+    "width": 214,
+    "height": 96,
+    "bytes": 3968
+  },
+  {
+    "file": "done.png",
+    "width": 144,
+    "height": 144,
+    "bytes": 5760
+  },
+  {
+    "file": "envelope.png",
+    "width": 168,
+    "height": 180,
+    "bytes": 41596
+  },
+  {
+    "file": "hat.png",
+    "width": 640,
+    "height": 370,
+    "bytes": 279526
+  },
+  {
+    "file": "mai.png",
+    "width": 380,
+    "height": 384,
+    "bytes": 113804
+  },
+  {
+    "file": "pending.png",
+    "width": 144,
+    "height": 144,
+    "bytes": 6151
+  },
+  {
+    "file": "prompt.png",
+    "width": 840,
+    "height": 112,
+    "bytes": 16897
+  },
+  {
+    "file": "rail.png",
+    "width": 24,
+    "height": 512,
+    "bytes": 1073
+  },
+  {
+    "file": "replay.png",
+    "width": 548,
+    "height": 112,
+    "bytes": 8116
+  },
+  {
+    "file": "result.png",
+    "width": 860,
+    "height": 436,
+    "bytes": 48713
+  },
+  {
+    "file": "spark.png",
+    "width": 96,
+    "height": 96,
+    "bytes": 2313
+  },
+  {
+    "file": "start.png",
+    "width": 548,
+    "height": 112,
+    "bytes": 12122
+  },
+  {
+    "file": "tooth.png",
+    "width": 200,
+    "height": 175,
+    "bytes": 35934
+  }
+]
