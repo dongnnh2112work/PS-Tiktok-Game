@@ -143,6 +143,269 @@
   },
   {
     "guid": {
+      "a": "a8ec4aeb-278d-8f99-3918-8c59bb204522",
+      "b": ""
+    },
+    "objGuid": "Guid(15225096825705268090, 11513296185722974107)",
+    "extraType": "Entity",
+    "name": "Face Binding",
+    "version": "0.1.0",
+    "rttiType": "SceneObject",
+    "expanded": true,
+    "type": "none",
+    "isAnimatorBound": false,
+    "modelGUID": "",
+    "createdEffectNodeKey": "effect_node_utility",
+    "disableSelection": false,
+    "hiddenInHierarchy": false,
+    "editorTags": []
+  },
+  {
+    "guid": {
+      "a": "021d2cd7-df6c-4ede-aaeb-d74a372f69d2",
+      "b": ""
+    },
+    "objGuid": "Guid(18180505277948364692, 7386183001199891084)",
+    "extraType": "Transform",
+    "name": "Transform",
+    "version": "0.1.0",
+    "rttiType": "Transform",
+    "editable": true,
+    "_lazyUpgrateVersion": "0.0.0",
+    "extendedInfo": {
+      "isVisibleInInspector": true,
+      "expanded": true
+    },
+    "eulerAngle": [
+      0,
+      0,
+      0
+    ],
+    "linkage": 0
+  },
+  {
+    "guid": {
+      "a": "5e5cfc8e-03d2-4096-a460-32e80e6c84fb",
+      "b": ""
+    },
+    "objGuid": "Guid(13279448793443756610, 6036982079874947754)",
+    "extraType": "FaceBindingV2JS",
+    "name": "Face Binding",
+    "version": "0.2.0",
+    "rttiType": "FaceBinding",
+    "editable": true,
+    "_lazyUpgrateVersion": "0.2.0",
+    "extendedInfo": {
+      "isVisibleInInspector": true,
+      "expanded": true
+    },
+    "enableCustomBindingInput": false
+  },
+  {
+    "guid": {
+      "a": "ea970c4b-946d-4b5c-8239-f71f6fcb4eb8",
+      "b": ""
+    },
+    "objGuid": "Guid(6579332333567986441, 13214490464940573111)",
+    "extraType": "Entity",
+    "name": "HatHeadTracker",
+    "version": "0.1.0",
+    "rttiType": "SceneObject",
+    "expanded": true,
+    "type": "none",
+    "isAnimatorBound": false,
+    "modelGUID": "",
+    "createdEffectNodeKey": "effect_node_utility",
+    "disableSelection": false,
+    "hiddenInHierarchy": false,
+    "editorTags": []
+  },
+  {
+    "guid": {
+      "a": "2e438023-3999-0777-f90d-c963ecd3c8ed",
+      "b": ""
+    },
+    "objGuid": "Guid(1461149551329869365, 14876326238884290972)",
+    "extraType": "Transform",
+    "name": "Transform",
+    "version": "0.1.0",
+    "rttiType": "Transform",
+    "editable": true,
+    "_lazyUpgrateVersion": "0.0.0",
+    "extendedInfo": {
+      "isVisibleInInspector": true,
+      "expanded": true
+    },
+    "eulerAngle": [
+      0,
+      0,
+      0
+    ],
+    "linkage": 0
+  },
+  {
+    "guid": {
+      "a": "3d8c7eef-6094-e7e9-1821-c775ff456074",
+      "b": ""
+    },
+    "objGuid": "Guid(10468821062519163313, 15320415463823679366)",
+    "extraType": "MeshRenderer",
+    "name": "Mesh Renderer",
+    "version": "0.2.0",
+    "rttiType": "MeshRenderer",
+    "editable": true,
+    "_lazyUpgrateVersion": "0.0.0",
+    "extendedInfo": {
+      "isVisibleInInspector": true,
+      "expanded": true
+    },
+    "visualization": true,
+    "shadowMode": 0
+  },
+  {
+    "guid": {
+      "a": "45601fb9-c165-3f14-fdf3-5322bfcf1e55",
+      "b": ""
+    },
+    "objGuid": "Guid(3765987987788290099, 2619516166534752422)",
+    "extraType": "Entity",
+    "name": "Hat",
+    "version": "0.1.0",
+    "rttiType": "SceneObject",
+    "expanded": true,
+    "type": "none",
+    "isAnimatorBound": false,
+    "modelGUID": "",
+    "createdEffectNodeKey": "effect_node_utility",
+    "disableSelection": false,
+    "hiddenInHierarchy": false,
+    "editorTags": []
+  },
+  {
+    "guid": {
+      "a": "09e9d7f8-2f9c-d366-7114-c647045f0c22",
+      "b": ""
+    },
+    "objGuid": "Guid(8307241669226691268, 16062607040271272337)",
+    "extraType": "Transform",
+    "name": "Transform",
+    "version": "0.1.0",
+    "rttiType": "Transform",
+    "editable": true,
+    "_lazyUpgrateVersion": "0.1.0",
+    "extendedInfo": {
+      "isVisibleInInspector": true,
+      "expanded": true
+    },
+    "eulerAngle": [
+      0,
+      0,
+      0
+    ],
+    "linkage": 0
+  },
+  {
+    "guid": {
+      "a": "6d00c89a-3bfb-5918-e6a1-70781f707bcf",
+      "b": ""
+    },
+    "objGuid": "Guid(742544338727512851, 8206870072214569649)",
+    "extraType": "Image",
+    "name": "Image",
+    "version": "0.1.0",
+    "rttiType": "Image",
+    "editable": true,
+    "_lazyUpgrateVersion": "0.1.0",
+    "extendedInfo": {
+      "isVisibleInInspector": true,
+      "expanded": true
+    },
+    "sharedMaterial": "00000000-0000-0000-0000-000000000132",
+    "segBlendMode": "Normal_v2",
+    "segRadius": 0.5,
+    "segSoftness": 0.5,
+    "blendMode": "Normal",
+    "drawMode": "Normal",
+    "filledType": 0,
+    "startPoint": 0,
+    "filledRange": 1,
+    "ellipseX": 1,
+    "ellipseY": 1,
+    "alphaNOPM": true
+  },
+  {
+    "guid": {
+      "a": "ab868089-25e7-9261-7c9c-a1c7ca53c7c3",
+      "b": ""
+    },
+    "objGuid": "Guid(5711444991115295901, 12337384491696983969)",
+    "extraType": "Entity",
+    "name": "BrandBadge",
+    "version": "0.1.0",
+    "rttiType": "SceneObject",
+    "expanded": true,
+    "type": "none",
+    "isAnimatorBound": false,
+    "modelGUID": "",
+    "createdEffectNodeKey": "effect_node_utility",
+    "disableSelection": false,
+    "hiddenInHierarchy": false,
+    "editorTags": []
+  },
+  {
+    "guid": {
+      "a": "0ac24adb-dce5-fe3f-2804-06648dcf87d7",
+      "b": ""
+    },
+    "objGuid": "Guid(14143165702289246589, 14871498418882489239)",
+    "extraType": "Transform",
+    "name": "Transform",
+    "version": "0.1.0",
+    "rttiType": "Transform",
+    "editable": true,
+    "_lazyUpgrateVersion": "0.1.0",
+    "extendedInfo": {
+      "isVisibleInInspector": true,
+      "expanded": true
+    },
+    "eulerAngle": [
+      0,
+      0,
+      0
+    ],
+    "linkage": 0
+  },
+  {
+    "guid": {
+      "a": "722a770c-d6ae-d4f5-4bcc-8e3443bbc70b",
+      "b": ""
+    },
+    "objGuid": "Guid(10613204885113379647, 11883299728168982942)",
+    "extraType": "Image",
+    "name": "Image",
+    "version": "0.1.0",
+    "rttiType": "Image",
+    "editable": true,
+    "_lazyUpgrateVersion": "0.1.0",
+    "extendedInfo": {
+      "isVisibleInInspector": true,
+      "expanded": true
+    },
+    "sharedMaterial": "00000000-0000-0000-0000-000000000132",
+    "segBlendMode": "Normal_v2",
+    "segRadius": 0.5,
+    "segSoftness": 0.5,
+    "blendMode": "Normal",
+    "drawMode": "Normal",
+    "filledType": 0,
+    "startPoint": 0,
+    "filledRange": 1,
+    "ellipseX": 1,
+    "ellipseY": 1,
+    "alphaNOPM": true
+  },
+  {
+    "guid": {
       "a": "2424d16f-1ee9-b410-7f0c-01c8ea0995e4",
       "b": ""
     },
@@ -581,269 +844,6 @@
     "userEditable": false,
     "maxInputWords": 0,
     "templateId": ""
-  },
-  {
-    "guid": {
-      "a": "a8ec4aeb-278d-8f99-3918-8c59bb204522",
-      "b": ""
-    },
-    "objGuid": "Guid(15225096825705268090, 11513296185722974107)",
-    "extraType": "Entity",
-    "name": "Face Binding",
-    "version": "0.1.0",
-    "rttiType": "SceneObject",
-    "expanded": true,
-    "type": "none",
-    "isAnimatorBound": false,
-    "modelGUID": "",
-    "createdEffectNodeKey": "effect_node_utility",
-    "disableSelection": false,
-    "hiddenInHierarchy": false,
-    "editorTags": []
-  },
-  {
-    "guid": {
-      "a": "021d2cd7-df6c-4ede-aaeb-d74a372f69d2",
-      "b": ""
-    },
-    "objGuid": "Guid(18180505277948364692, 7386183001199891084)",
-    "extraType": "Transform",
-    "name": "Transform",
-    "version": "0.1.0",
-    "rttiType": "Transform",
-    "editable": true,
-    "_lazyUpgrateVersion": "0.0.0",
-    "extendedInfo": {
-      "isVisibleInInspector": true,
-      "expanded": true
-    },
-    "eulerAngle": [
-      0,
-      0,
-      0
-    ],
-    "linkage": 0
-  },
-  {
-    "guid": {
-      "a": "5e5cfc8e-03d2-4096-a460-32e80e6c84fb",
-      "b": ""
-    },
-    "objGuid": "Guid(13279448793443756610, 6036982079874947754)",
-    "extraType": "FaceBindingV2JS",
-    "name": "Face Binding",
-    "version": "0.2.0",
-    "rttiType": "FaceBinding",
-    "editable": true,
-    "_lazyUpgrateVersion": "0.2.0",
-    "extendedInfo": {
-      "isVisibleInInspector": true,
-      "expanded": true
-    },
-    "enableCustomBindingInput": false
-  },
-  {
-    "guid": {
-      "a": "ea970c4b-946d-4b5c-8239-f71f6fcb4eb8",
-      "b": ""
-    },
-    "objGuid": "Guid(6579332333567986441, 13214490464940573111)",
-    "extraType": "Entity",
-    "name": "HatHeadTracker",
-    "version": "0.1.0",
-    "rttiType": "SceneObject",
-    "expanded": true,
-    "type": "none",
-    "isAnimatorBound": false,
-    "modelGUID": "",
-    "createdEffectNodeKey": "effect_node_utility",
-    "disableSelection": false,
-    "hiddenInHierarchy": false,
-    "editorTags": []
-  },
-  {
-    "guid": {
-      "a": "2e438023-3999-0777-f90d-c963ecd3c8ed",
-      "b": ""
-    },
-    "objGuid": "Guid(1461149551329869365, 14876326238884290972)",
-    "extraType": "Transform",
-    "name": "Transform",
-    "version": "0.1.0",
-    "rttiType": "Transform",
-    "editable": true,
-    "_lazyUpgrateVersion": "0.0.0",
-    "extendedInfo": {
-      "isVisibleInInspector": true,
-      "expanded": true
-    },
-    "eulerAngle": [
-      0,
-      0,
-      0
-    ],
-    "linkage": 0
-  },
-  {
-    "guid": {
-      "a": "3d8c7eef-6094-e7e9-1821-c775ff456074",
-      "b": ""
-    },
-    "objGuid": "Guid(10468821062519163313, 15320415463823679366)",
-    "extraType": "MeshRenderer",
-    "name": "Mesh Renderer",
-    "version": "0.2.0",
-    "rttiType": "MeshRenderer",
-    "editable": true,
-    "_lazyUpgrateVersion": "0.0.0",
-    "extendedInfo": {
-      "isVisibleInInspector": true,
-      "expanded": true
-    },
-    "visualization": false,
-    "shadowMode": 0
-  },
-  {
-    "guid": {
-      "a": "45601fb9-c165-3f14-fdf3-5322bfcf1e55",
-      "b": ""
-    },
-    "objGuid": "Guid(3765987987788290099, 2619516166534752422)",
-    "extraType": "Entity",
-    "name": "Hat",
-    "version": "0.1.0",
-    "rttiType": "SceneObject",
-    "expanded": true,
-    "type": "none",
-    "isAnimatorBound": false,
-    "modelGUID": "",
-    "createdEffectNodeKey": "effect_node_utility",
-    "disableSelection": false,
-    "hiddenInHierarchy": false,
-    "editorTags": []
-  },
-  {
-    "guid": {
-      "a": "09e9d7f8-2f9c-d366-7114-c647045f0c22",
-      "b": ""
-    },
-    "objGuid": "Guid(8307241669226691268, 16062607040271272337)",
-    "extraType": "Transform",
-    "name": "Transform",
-    "version": "0.1.0",
-    "rttiType": "Transform",
-    "editable": true,
-    "_lazyUpgrateVersion": "0.1.0",
-    "extendedInfo": {
-      "isVisibleInInspector": true,
-      "expanded": true
-    },
-    "eulerAngle": [
-      0,
-      0,
-      0
-    ],
-    "linkage": 0
-  },
-  {
-    "guid": {
-      "a": "6d00c89a-3bfb-5918-e6a1-70781f707bcf",
-      "b": ""
-    },
-    "objGuid": "Guid(742544338727512851, 8206870072214569649)",
-    "extraType": "Image",
-    "name": "Image",
-    "version": "0.1.0",
-    "rttiType": "Image",
-    "editable": true,
-    "_lazyUpgrateVersion": "0.1.0",
-    "extendedInfo": {
-      "isVisibleInInspector": true,
-      "expanded": true
-    },
-    "sharedMaterial": "00000000-0000-0000-0000-000000000132",
-    "segBlendMode": "Normal_v2",
-    "segRadius": 0.5,
-    "segSoftness": 0.5,
-    "blendMode": "Normal",
-    "drawMode": "Normal",
-    "filledType": 0,
-    "startPoint": 0,
-    "filledRange": 1,
-    "ellipseX": 1,
-    "ellipseY": 1,
-    "alphaNOPM": true
-  },
-  {
-    "guid": {
-      "a": "ab868089-25e7-9261-7c9c-a1c7ca53c7c3",
-      "b": ""
-    },
-    "objGuid": "Guid(5711444991115295901, 12337384491696983969)",
-    "extraType": "Entity",
-    "name": "BrandBadge",
-    "version": "0.1.0",
-    "rttiType": "SceneObject",
-    "expanded": true,
-    "type": "none",
-    "isAnimatorBound": false,
-    "modelGUID": "",
-    "createdEffectNodeKey": "effect_node_utility",
-    "disableSelection": false,
-    "hiddenInHierarchy": false,
-    "editorTags": []
-  },
-  {
-    "guid": {
-      "a": "0ac24adb-dce5-fe3f-2804-06648dcf87d7",
-      "b": ""
-    },
-    "objGuid": "Guid(14143165702289246589, 14871498418882489239)",
-    "extraType": "Transform",
-    "name": "Transform",
-    "version": "0.1.0",
-    "rttiType": "Transform",
-    "editable": true,
-    "_lazyUpgrateVersion": "0.1.0",
-    "extendedInfo": {
-      "isVisibleInInspector": true,
-      "expanded": true
-    },
-    "eulerAngle": [
-      0,
-      0,
-      0
-    ],
-    "linkage": 0
-  },
-  {
-    "guid": {
-      "a": "722a770c-d6ae-d4f5-4bcc-8e3443bbc70b",
-      "b": ""
-    },
-    "objGuid": "Guid(10613204885113379647, 11883299728168982942)",
-    "extraType": "Image",
-    "name": "Image",
-    "version": "0.1.0",
-    "rttiType": "Image",
-    "editable": true,
-    "_lazyUpgrateVersion": "0.1.0",
-    "extendedInfo": {
-      "isVisibleInInspector": true,
-      "expanded": true
-    },
-    "sharedMaterial": "00000000-0000-0000-0000-000000000132",
-    "segBlendMode": "Normal_v2",
-    "segRadius": 0.5,
-    "segSoftness": 0.5,
-    "blendMode": "Normal",
-    "drawMode": "Normal",
-    "filledType": 0,
-    "startPoint": 0,
-    "filledRange": 1,
-    "ellipseX": 1,
-    "ellipseY": 1,
-    "alphaNOPM": true
   },
   {
     "guid": {
@@ -2615,6 +2615,182 @@
   },
   {
     "guid": {
+      "a": "491d6ae8-a5f9-6591-92ed-7026a9401c16",
+      "b": ""
+    },
+    "objGuid": "Guid(12773428294645975400, 3207799414171158929)",
+    "extraType": "Entity",
+    "name": "HeardPopupRoot",
+    "version": "0.1.0",
+    "rttiType": "SceneObject",
+    "expanded": true,
+    "type": "none",
+    "isAnimatorBound": false,
+    "modelGUID": "",
+    "createdEffectNodeKey": "effect_node_2D_foreground",
+    "disableSelection": false,
+    "hiddenInHierarchy": false,
+    "editorTags": []
+  },
+  {
+    "guid": {
+      "a": "80201bf7-e04b-306f-d9fe-be7d3c344713",
+      "b": ""
+    },
+    "objGuid": "Guid(955453420364488548, 4501045420347569031)",
+    "extraType": "ScreenTransform",
+    "name": "Screen Transform",
+    "version": "0.1.0",
+    "rttiType": "ScreenTransform",
+    "editable": true,
+    "_lazyUpgrateVersion": "0.0.0",
+    "extendedInfo": {
+      "isVisibleInInspector": true,
+      "expanded": true
+    },
+    "horizontalConstraint": 2,
+    "verticalConstraint": 2,
+    "linkageScale": 0,
+    "linkageSize": 0
+  },
+  {
+    "guid": {
+      "a": "b9377433-28cf-c929-730a-0070c8af703d",
+      "b": ""
+    },
+    "objGuid": "Guid(1895329713149079435, 8008294625788679078)",
+    "extraType": "Entity",
+    "name": "ExpectHint",
+    "version": "0.1.0",
+    "rttiType": "SceneObject",
+    "expanded": true,
+    "type": "none",
+    "isAnimatorBound": false,
+    "modelGUID": "",
+    "createdEffectNodeKey": "effect_node_2D_foreground",
+    "disableSelection": false,
+    "hiddenInHierarchy": false,
+    "editorTags": []
+  },
+  {
+    "guid": {
+      "a": "d4512e7c-e08a-f62c-f135-4ffdf541cc6f",
+      "b": ""
+    },
+    "objGuid": "Guid(14718825150232977051, 7504728010120692872)",
+    "extraType": "ScreenTransform",
+    "name": "Screen Transform",
+    "version": "0.1.0",
+    "rttiType": "ScreenTransform",
+    "editable": true,
+    "_lazyUpgrateVersion": "0.1.0",
+    "extendedInfo": {
+      "isVisibleInInspector": true,
+      "expanded": true
+    },
+    "horizontalConstraint": 2,
+    "verticalConstraint": 2,
+    "linkageScale": 0,
+    "linkageSize": 0
+  },
+  {
+    "guid": {
+      "a": "9260a4fe-5df1-660c-ab48-fdeb69183229",
+      "b": ""
+    },
+    "objGuid": "Guid(1821071555479114555, 17006035548774004129)",
+    "extraType": "Text2D",
+    "name": "Text",
+    "version": "1.2.0",
+    "rttiType": "Text",
+    "editable": true,
+    "_lazyUpgrateVersion": "1.2.0",
+    "extendedInfo": {
+      "isVisibleInInspector": true,
+      "expanded": true
+    },
+    "artTextNameDropdown": "00000000-0000-0000-0000-000000008000",
+    "totalAnimationTime": 0,
+    "inAnimationAssetID": "",
+    "loopAnimationAssetID": "",
+    "outAnimationAssetID": "",
+    "inAnimationDuration": 1,
+    "loopAnimationDuration": 1,
+    "outAnimationDuration": 1,
+    "userEditable": false,
+    "maxInputWords": 0,
+    "templateId": ""
+  },
+  {
+    "guid": {
+      "a": "30e7f013-b834-0686-1486-87e7a8a64c7e",
+      "b": ""
+    },
+    "objGuid": "Guid(16808673948939299146, 1766626506159025836)",
+    "extraType": "Entity",
+    "name": "HeardPopup",
+    "version": "0.1.0",
+    "rttiType": "SceneObject",
+    "expanded": true,
+    "type": "none",
+    "isAnimatorBound": false,
+    "modelGUID": "",
+    "createdEffectNodeKey": "effect_node_2D_foreground",
+    "disableSelection": false,
+    "hiddenInHierarchy": false,
+    "editorTags": []
+  },
+  {
+    "guid": {
+      "a": "960904ca-0e32-4f76-134c-d327802f994d",
+      "b": ""
+    },
+    "objGuid": "Guid(16017602995303709068, 9563775995575206530)",
+    "extraType": "ScreenTransform",
+    "name": "Screen Transform",
+    "version": "0.1.0",
+    "rttiType": "ScreenTransform",
+    "editable": true,
+    "_lazyUpgrateVersion": "0.1.0",
+    "extendedInfo": {
+      "isVisibleInInspector": true,
+      "expanded": true
+    },
+    "horizontalConstraint": 2,
+    "verticalConstraint": 2,
+    "linkageScale": 0,
+    "linkageSize": 0
+  },
+  {
+    "guid": {
+      "a": "8f7dc6bd-403c-6693-97f8-a72f073fc287",
+      "b": ""
+    },
+    "objGuid": "Guid(381869551083644192, 11992977990537548932)",
+    "extraType": "Text2D",
+    "name": "Text",
+    "version": "1.2.0",
+    "rttiType": "Text",
+    "editable": true,
+    "_lazyUpgrateVersion": "1.2.0",
+    "extendedInfo": {
+      "isVisibleInInspector": true,
+      "expanded": true
+    },
+    "artTextNameDropdown": "00000000-0000-0000-0000-000000008000",
+    "totalAnimationTime": 0,
+    "inAnimationAssetID": "",
+    "loopAnimationAssetID": "",
+    "outAnimationAssetID": "",
+    "inAnimationDuration": 1,
+    "loopAnimationDuration": 1,
+    "outAnimationDuration": 1,
+    "userEditable": false,
+    "maxInputWords": 0,
+    "templateId": ""
+  },
+  {
+    "guid": {
       "a": "bd7f2155-54cc-2b04-f95b-38490635338d",
       "b": ""
     },
@@ -2916,181 +3092,5 @@
       "expanded": true
     },
     "resGuid": "7dc95199-7530-476f-58ee-893a80fc9c6d"
-  },
-  {
-    "guid": {
-      "a": "491d6ae8-a5f9-6591-92ed-7026a9401c16",
-      "b": ""
-    },
-    "objGuid": "Guid(12773428294645975400, 3207799414171158929)",
-    "extraType": "Entity",
-    "name": "HeardPopupRoot",
-    "version": "0.1.0",
-    "rttiType": "SceneObject",
-    "expanded": true,
-    "type": "none",
-    "isAnimatorBound": false,
-    "modelGUID": "",
-    "createdEffectNodeKey": "effect_node_2D_foreground",
-    "disableSelection": false,
-    "hiddenInHierarchy": false,
-    "editorTags": []
-  },
-  {
-    "guid": {
-      "a": "80201bf7-e04b-306f-d9fe-be7d3c344713",
-      "b": ""
-    },
-    "objGuid": "Guid(955453420364488548, 4501045420347569031)",
-    "extraType": "ScreenTransform",
-    "name": "Screen Transform",
-    "version": "0.1.0",
-    "rttiType": "ScreenTransform",
-    "editable": true,
-    "_lazyUpgrateVersion": "0.0.0",
-    "extendedInfo": {
-      "isVisibleInInspector": true,
-      "expanded": true
-    },
-    "horizontalConstraint": 2,
-    "verticalConstraint": 2,
-    "linkageScale": 0,
-    "linkageSize": 0
-  },
-  {
-    "guid": {
-      "a": "b9377433-28cf-c929-730a-0070c8af703d",
-      "b": ""
-    },
-    "objGuid": "Guid(1895329713149079435, 8008294625788679078)",
-    "extraType": "Entity",
-    "name": "ExpectHint",
-    "version": "0.1.0",
-    "rttiType": "SceneObject",
-    "expanded": true,
-    "type": "none",
-    "isAnimatorBound": false,
-    "modelGUID": "",
-    "createdEffectNodeKey": "effect_node_2D_foreground",
-    "disableSelection": false,
-    "hiddenInHierarchy": false,
-    "editorTags": []
-  },
-  {
-    "guid": {
-      "a": "d4512e7c-e08a-f62c-f135-4ffdf541cc6f",
-      "b": ""
-    },
-    "objGuid": "Guid(14718825150232977051, 7504728010120692872)",
-    "extraType": "ScreenTransform",
-    "name": "Screen Transform",
-    "version": "0.1.0",
-    "rttiType": "ScreenTransform",
-    "editable": true,
-    "_lazyUpgrateVersion": "0.1.0",
-    "extendedInfo": {
-      "isVisibleInInspector": true,
-      "expanded": true
-    },
-    "horizontalConstraint": 2,
-    "verticalConstraint": 2,
-    "linkageScale": 0,
-    "linkageSize": 0
-  },
-  {
-    "guid": {
-      "a": "9260a4fe-5df1-660c-ab48-fdeb69183229",
-      "b": ""
-    },
-    "objGuid": "Guid(1821071555479114555, 17006035548774004129)",
-    "extraType": "Text2D",
-    "name": "Text",
-    "version": "1.2.0",
-    "rttiType": "Text",
-    "editable": true,
-    "_lazyUpgrateVersion": "1.2.0",
-    "extendedInfo": {
-      "isVisibleInInspector": true,
-      "expanded": true
-    },
-    "artTextNameDropdown": "00000000-0000-0000-0000-000000008000",
-    "totalAnimationTime": 0,
-    "inAnimationAssetID": "",
-    "loopAnimationAssetID": "",
-    "outAnimationAssetID": "",
-    "inAnimationDuration": 1,
-    "loopAnimationDuration": 1,
-    "outAnimationDuration": 1,
-    "userEditable": false,
-    "maxInputWords": 0,
-    "templateId": ""
-  },
-  {
-    "guid": {
-      "a": "30e7f013-b834-0686-1486-87e7a8a64c7e",
-      "b": ""
-    },
-    "objGuid": "Guid(16808673948939299146, 1766626506159025836)",
-    "extraType": "Entity",
-    "name": "HeardPopup",
-    "version": "0.1.0",
-    "rttiType": "SceneObject",
-    "expanded": true,
-    "type": "none",
-    "isAnimatorBound": false,
-    "modelGUID": "",
-    "createdEffectNodeKey": "effect_node_2D_foreground",
-    "disableSelection": false,
-    "hiddenInHierarchy": false,
-    "editorTags": []
-  },
-  {
-    "guid": {
-      "a": "960904ca-0e32-4f76-134c-d327802f994d",
-      "b": ""
-    },
-    "objGuid": "Guid(16017602995303709068, 9563775995575206530)",
-    "extraType": "ScreenTransform",
-    "name": "Screen Transform",
-    "version": "0.1.0",
-    "rttiType": "ScreenTransform",
-    "editable": true,
-    "_lazyUpgrateVersion": "0.1.0",
-    "extendedInfo": {
-      "isVisibleInInspector": true,
-      "expanded": true
-    },
-    "horizontalConstraint": 2,
-    "verticalConstraint": 2,
-    "linkageScale": 0,
-    "linkageSize": 0
-  },
-  {
-    "guid": {
-      "a": "8f7dc6bd-403c-6693-97f8-a72f073fc287",
-      "b": ""
-    },
-    "objGuid": "Guid(381869551083644192, 11992977990537548932)",
-    "extraType": "Text2D",
-    "name": "Text",
-    "version": "1.2.0",
-    "rttiType": "Text",
-    "editable": true,
-    "_lazyUpgrateVersion": "1.2.0",
-    "extendedInfo": {
-      "isVisibleInInspector": true,
-      "expanded": true
-    },
-    "artTextNameDropdown": "00000000-0000-0000-0000-000000008000",
-    "totalAnimationTime": 0,
-    "inAnimationAssetID": "",
-    "loopAnimationAssetID": "",
-    "outAnimationAssetID": "",
-    "inAnimationDuration": 1,
-    "loopAnimationDuration": 1,
-    "outAnimationDuration": 1,
-    "userEditable": false,
-    "maxInputWords": 0,
-    "templateId": ""
   }
 ]

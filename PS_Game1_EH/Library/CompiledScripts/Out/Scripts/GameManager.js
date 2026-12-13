@@ -26,39 +26,48 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
         this.useTestConfig = true;
         this.allowTimedFallback = true;
         this.showDebugOverlay = false;
+        this.voiceTestMode = false;
+        this.keywordArmMode = 'ALL_RUN';
+        this.voiceTestHideDecor = false;
         this.durationSec = 15;
         this.roundSec = 5;
+        /** Baseline keyword lists — keep accents, lowercase at match time */
         this.keywords = {
-            P: ['phát', 'phúc', 'phú'],
-            S: ['sức', 'sung', 'sống'],
             T: ['tài', 'tết', 'tiền', 'tấn'],
-            A: ['an'],
+            S: ['sức', 'sung', 'sống'],
             M: ['may', 'mạnh', 'mừng'],
+            P: ['phát', 'phúc', 'phú'],
+            A: ['an'],
         };
         this.markerYs = [164, -7, -177];
         this.toothX = -174;
+        this.readyTimeoutSec = 1.2;
         this.state = 'READY';
         this.mode = 'KEYWORD';
         this.letters = ['T', 'S', 'M'];
         this.matches = [false, false, false];
+        this.missed = [false, false, false];
         this.elapsed = 0;
         this.sessionId = 0;
         this.roundId = -1;
         this.listenToken = 0;
+        this.callbackGen = 0;
         this.roundStartMs = 0;
         this.roundEndMs = 0;
         this.touchLocked = false;
         this.keywordDetector = null;
         this.volumeDetector = null;
+        this.keywordBuilt = false;
+        this.keywordEnabled = false;
+        this.keywordObserved = false;
+        this.keywordError = '';
         this.keywordReady = false;
         this.micDenied = false;
         this.timedNoticeShown = false;
+        this.detectorWaiting = false;
+        this.detectorWaitAcc = 0;
         this.playClockMs = 0;
-        this.volumeBaseline = 0;
-        this.volumeSamples = 0;
-        this.volumeSum = 0;
-        this.volSampleAcc = 0;
-        this.lastVol = 0;
+        this.frameCount = 0;
         this.lastEnvelopeAt = -1;
         this.envelopeIdx = 0;
         this.envelopeLife = [0, 0, 0, 0, 0, 0];
@@ -66,27 +75,45 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
         this.toothFromY = -7;
         this.toothToY = -7;
         this.toothAnim = 1;
+        this.mascotPulse = 0;
         this.popupLife = 0;
         this.popupHideAt = 0;
         this.popupScaleT = 1;
-        this.popupBaseW = 560;
-        this.popupBaseH = 90;
+        this.popupBaseW = 493;
+        this.popupBaseH = 75;
+        this.popupSizeCaptured = false;
         this.lastWord = '';
         this.lastWordMs = -Infinity;
         this.roundPassed = false;
+        this.roundPhase = 'idle';
         this.wordToLetter = new Map();
+        this.armedWords = [];
+        this.armedSet = new Map();
         this.markerImgs = [null, null, null];
         this.envelopes = [];
         this.lastShownSec = -1;
-        this.statusIdle = true;
+        this.missTotal = 0;
+        this.voiceTestLetterIdx = 0;
+        this.qaHits = [];
         this.onKeywordHit = (event) => {
-            const nowMs = this.playClockMs;
+            const receiveGen = this.callbackGen;
+            const receiveMs = this.playClockMs;
+            const receiveFrame = this.frameCount;
             const token = this.listenToken;
-            const raw = event.args && event.args[0] ? event.args[0] : null;
-            const fb = this.applyDetected(token, raw, nowMs);
+            const raw = event.args && event.args[0] != null ? event.args[0] : null;
+            this.keywordObserved = true;
+            if (this.detectorWaiting)
+                this.finishDetectorWait(true);
+            const fb = this.applyDetected(token, raw, receiveMs, receiveGen);
             if (!fb)
                 return;
-            this.commitFeedback(fb);
+            this.commitFeedback(fb, receiveMs, receiveFrame);
+        };
+        this.onKeywordMiss = (_event) => {
+            this.keywordObserved = true;
+            if (this.detectorWaiting)
+                this.finishDetectorWait(true);
+            this.missTotal += 1;
         };
         this.onTouch = (event) => {
             const touch = event.args[0];
@@ -95,21 +122,37 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
             if (this.touchLocked)
                 return;
             const p = touch.position;
+            if (this.voiceTestMode && this.state === 'PLAY') {
+                if (p.y > 0.08 && p.y < 0.18)
+                    this.voiceTestCycleLetter();
+                return;
+            }
             if (this.state === 'READY') {
-                if (p.y > 0.70 && p.y < 0.86)
+                if (this.isPrimaryButtonTouch(p.y))
                     this.onStartPressed();
             }
             else if (this.state === 'RESULT') {
-                if (p.y > 0.70 && p.y < 0.86)
+                if (this.isPrimaryButtonTouch(p.y))
                     this.resetToReady();
             }
         };
+        /** Do not wipe an in-progress round when recording begins */
         this.onRecordStart = () => {
-            this.resetToReady();
+            if (this.state === 'PLAY' || this.state === 'PREPARE') {
+                console.log('[Game] RecordStart ignored during active round session=' + this.sessionId);
+                return;
+            }
+            if (this.state === 'RESULT')
+                this.resetToReady();
         };
     }
     onInit() {
         this.rebuildWordIndex();
+        this.keywordBuilt = false;
+        this.keywordEnabled = false;
+        this.keywordObserved = false;
+        this.keywordError = '';
+        this.keywordReady = false;
         try {
             const kb = APJS.AudioDetectionModule.getOrCreateAudioDetectionBuilder(APJS.AudioDetectionType.Keyword);
             if (kb) {
@@ -119,18 +162,21 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
             if (this.keywordDetector) {
                 this.keywordDetector.enabled = false;
                 this.keywordDetector.eventEmitter.on(APJS.KeywordEventType.KeywordHit, this.onKeywordHit);
+                this.keywordDetector.eventEmitter.on(APJS.KeywordEventType.KeywordMiss, this.onKeywordMiss);
+                this.keywordBuilt = true;
                 this.keywordReady = true;
                 console.log('[Game] mode_reason=keyword_detector_built');
             }
             else {
-                this.keywordReady = false;
+                this.keywordError = 'build_null';
                 console.log('[Game] mode_reason=keyword_build_null');
             }
         }
         catch (e) {
-            this.keywordReady = false;
-            console.log('[Game] mode_reason=keyword_error ' + String(e));
+            this.keywordError = String(e);
+            console.log('[Game] mode_reason=keyword_error ' + this.keywordError);
         }
+        // Volume only for optional ambient — disabled by default after V3 (rewards on match)
         try {
             const vb = APJS.AudioDetectionModule.getOrCreateAudioDetectionBuilder(APJS.AudioDetectionType.Volume);
             if (vb) {
@@ -153,6 +199,7 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
         this.envelopes = [this.envelope0, this.envelope1, this.envelope2, this.envelope3, this.envelope4, this.envelope5].filter(Boolean);
         for (const e of this.envelopes)
             e.setEnabledInHierarchy(false);
+        this.capturePopupSize();
         this.hideDebug();
         if (this.heardPopup)
             this.heardPopup.setEnabledInHierarchy(false);
@@ -160,23 +207,16 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
         APJS.EventManager.getGlobalEmitter().on(APJS.EventType.RecordStart, this.onRecordStart);
         this.applyStartupMode();
         this.resetToReady();
-        console.log('[Game] boot mode=' + this.mode + ' test=' + this.useTestConfig + ' keywordReady=' + this.keywordReady);
+        console.log('[Game] boot mode=' + this.mode + ' test=' + this.useTestConfig + ' built=' + this.keywordBuilt + ' voiceTest=' + this.voiceTestMode + ' arm=' + this.keywordArmMode);
     }
     onUpdate(dt) {
-        if (this.volumeDetector && this.volumeDetector.enabled) {
-            this.volSampleAcc += dt;
-            if (this.volSampleAcc >= 0.05) {
-                this.volSampleAcc = 0;
-                const v = this.volumeDetector.getResult();
-                if (typeof v === 'number' && v >= 0) {
-                    this.lastVol = v;
-                    if (this.state === 'READY') {
-                        this.volumeSum += v;
-                        this.volumeSamples += 1;
-                        this.volumeBaseline = this.volumeSum / this.volumeSamples;
-                    }
-                }
-            }
+        this.frameCount += 1;
+        if (dt > 0.25)
+            dt = 0.25;
+        if (this.detectorWaiting) {
+            this.detectorWaitAcc += dt;
+            if (this.detectorWaitAcc >= this.readyTimeoutSec)
+                this.finishDetectorWait(false);
         }
         if (this.popupLife > 0) {
             this.popupLife -= dt;
@@ -199,20 +239,23 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
             }
         }
         if (this.state === 'PLAY') {
-            this.elapsed += dt;
-            this.playClockMs += dt * 1000;
-            if (this.elapsed >= this.durationSec) {
-                this.showResult();
-                return;
+            if (!this.voiceTestMode) {
+                this.elapsed += dt;
+                this.playClockMs += dt * 1000;
+                if (this.elapsed >= this.durationSec) {
+                    this.markTrailingMisses();
+                    this.showResult();
+                    return;
+                }
+                const ri = this.currentRound();
+                if (ri !== this.roundId && ri >= 0 && ri < 3)
+                    this.enterRound(ri);
             }
-            const ri = this.currentRound();
-            if (ri !== this.roundId && ri >= 0 && ri < 3)
-                this.enterRound(ri);
             this.updateTimer();
             this.updateTooth(dt);
             this.updatePulse(dt);
             this.updateEnvelopes(dt);
-            this.maybeSpawnEnvelope();
+            this.updateMascot(dt);
         }
     }
     onDestroy() {
@@ -220,7 +263,11 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
         APJS.EventManager.getGlobalEmitter().off(APJS.EventType.RecordStart, this.onRecordStart);
         if (this.keywordDetector) {
             this.keywordDetector.eventEmitter.off(APJS.KeywordEventType.KeywordHit, this.onKeywordHit);
+            this.keywordDetector.eventEmitter.off(APJS.KeywordEventType.KeywordMiss, this.onKeywordMiss);
+            this.keywordDetector.enabled = false;
         }
+        if (this.volumeDetector)
+            this.volumeDetector.enabled = false;
     }
     applyStartupMode() {
         if (this.useTestConfig) {
@@ -229,9 +276,9 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
             console.log('[Game] mode_reason=useTestConfig_force_KEYWORD_TSM');
             return;
         }
-        if (this.keywordReady) {
+        if (this.keywordBuilt) {
             this.mode = 'KEYWORD';
-            console.log('[Game] mode_reason=keyword_ready_default');
+            console.log('[Game] mode_reason=keyword_built_default');
         }
         else if (this.allowTimedFallback) {
             this.mode = 'TIMED';
@@ -243,18 +290,21 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
         }
     }
     onStartPressed() {
-        if (this.useTestConfig || this.mode === 'KEYWORD') {
-            if (!this.keywordReady) {
-                this.setText(this.modeLabel, 'Đang chuẩn bị mic…');
-                console.log('[Game] start_blocked mode_reason=keyword_not_ready');
+        if (this.mode === 'KEYWORD' || this.useTestConfig) {
+            if (!this.keywordBuilt) {
                 if (this.allowTimedFallback) {
-                    this.mode = 'TIMED';
                     if (!this.timedNoticeShown) {
-                        this.setText(this.modeLabel, 'Chơi theo giờ, không chấm giọng nói');
+                        this.setText(this.modeLabel, 'Không dùng được mic — chơi theo giờ, không chấm giọng nói');
                         this.timedNoticeShown = true;
+                        console.log('[Game] timed_notice_before_fallback');
+                        return;
                     }
+                    this.mode = 'TIMED';
                     this.beginPlay();
+                    return;
                 }
+                this.setText(this.modeLabel, 'Không khởi tạo được nhận từ khóa');
+                console.log('[Game] start_blocked keyword_error=' + this.keywordError);
                 return;
             }
         }
@@ -265,30 +315,81 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
         this.sessionId += 1;
         this.elapsed = 0;
         this.playClockMs = 0;
+        this.frameCount = 0;
         this.matches = [false, false, false];
+        this.missed = [false, false, false];
         this.roundId = -1;
         this.listenToken += 1;
+        this.callbackGen += 1;
         this.lastWord = '';
         this.lastWordMs = -Infinity;
         this.lastEnvelopeAt = -1;
         this.lastShownSec = -1;
         this.popupLife = 0;
-        if (this.useTestConfig)
+        this.missTotal = 0;
+        this.qaHits = [];
+        this.roundPassed = false;
+        this.roundPhase = 'idle';
+        this.mascotPulse = 0;
+        if (this.useTestConfig || this.voiceTestMode)
             this.letters = ['T', 'S', 'M'];
         else if (this.mode === 'TIMED')
-            this.letters = this.shuffleTake(Object.keys(this.keywords), 3);
+            this.letters = this.shuffleTake(['T', 'S', 'M', 'P', 'A'], 3);
         else
-            this.letters = this.shuffleTake(Object.keys(this.keywords), 3);
-        if (this.volumeSamples > 5)
-            this.volumeBaseline = this.volumeSum / this.volumeSamples;
+            this.letters = this.shuffleTake(['T', 'S', 'M', 'P', 'A'], 3);
+        this.applyDecorVisibility();
         this.armKeywordsForRun();
-        if (this.volumeDetector)
-            this.volumeDetector.enabled = true;
         this.showScreen('PLAY');
+        this.state = 'PREPARE';
+        if (this.mode === 'KEYWORD' && this.keywordBuilt) {
+            this.detectorWaiting = true;
+            this.detectorWaitAcc = 0;
+            this.setText(this.modeLabel, 'Đang bật mic…');
+            if (this.modeLabel)
+                this.modeLabel.setEnabledInHierarchy(true);
+            this.setDetectorEnabled(true);
+            this.touchLocked = false;
+            console.log('[Game] PREPARE wait detector session=' + this.sessionId);
+        }
+        else {
+            this.startGameplayClock();
+        }
+    }
+    finishDetectorWait(observed) {
+        if (!this.detectorWaiting)
+            return;
+        this.detectorWaiting = false;
+        if (!observed) {
+            console.log('[Game] detector_wait_timeout — starting clock without observed event');
+        }
+        this.startGameplayClock();
+    }
+    startGameplayClock() {
         this.state = 'PLAY';
+        this.elapsed = 0;
+        this.playClockMs = 0;
         this.enterRound(0);
         this.touchLocked = false;
-        console.log('[Game] PLAY session=' + this.sessionId + ' mode=' + this.mode + ' letters=' + this.letters.join(',') + ' keywordOn=' + !!(this.keywordDetector && this.keywordDetector.enabled));
+        console.log('[Game] PLAY session=' +
+            this.sessionId +
+            ' mode=' +
+            this.mode +
+            ' letters=' +
+            this.letters.join(',') +
+            ' enabled=' +
+            this.keywordEnabled +
+            ' observed=' +
+            this.keywordObserved +
+            ' arm=' +
+            this.keywordArmMode);
+    }
+    setDetectorEnabled(on) {
+        if (!this.keywordDetector) {
+            this.keywordEnabled = false;
+            return;
+        }
+        this.keywordDetector.enabled = on;
+        this.keywordEnabled = on;
     }
     armKeywordsForRun() {
         if (!this.keywordDetector)
@@ -301,18 +402,40 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
                     all.push(list[j]);
             }
         }
-        // Single detector for the whole run — map word→letter for cross-round display
+        this.armedWords = all.slice();
+        this.armedSet = new Map();
+        for (let i = 0; i < all.length; i++)
+            this.armedSet.set(this.norm(all[i]), true);
         this.keywordDetector.targetKeywords = all;
-        this.keywordDetector.enabled = this.mode === 'KEYWORD' && this.keywordReady;
-        console.log('[Game] arm_keywords count=' + all.length + ' enabled=' + this.keywordDetector.enabled);
+        const shouldEnable = this.mode === 'KEYWORD' && this.keywordBuilt;
+        this.setDetectorEnabled(shouldEnable);
+        console.log('[Game] arm_keywords mode=' + this.keywordArmMode + ' count=' + all.length + ' list=' + all.join('|'));
+    }
+    armActiveRoundKeywords() {
+        if (!this.keywordDetector || this.keywordArmMode !== 'ACTIVE_ROUND')
+            return;
+        if (this.roundId < 0 || this.roundId > 2)
+            return;
+        const letter = this.letters[this.roundId];
+        const list = (this.keywords[letter] || []).slice();
+        this.armedWords = list;
+        this.armedSet = new Map();
+        for (let i = 0; i < list.length; i++)
+            this.armedSet.set(this.norm(list[i]), true);
+        this.keywordDetector.targetKeywords = list;
+        console.log('[Game] arm_active_round letter=' + letter + ' list=' + list.join('|'));
     }
     enterRound(ri) {
-        // Invalidate previous round listeners via token bump at boundary
+        if (this.roundId >= 0 && this.roundId < 3 && !this.matches[this.roundId] && !this.voiceTestMode) {
+            this.missed[this.roundId] = true;
+        }
         this.listenToken += 1;
+        this.callbackGen += 1;
         this.roundId = ri;
         this.roundPassed = false;
-        this.roundStartMs = this.playClockMs;
-        this.roundEndMs = (ri + 1) * this.roundSec * 1000;
+        this.roundPhase = 'listening';
+        this.roundStartMs = this.voiceTestMode ? 0 : ri * this.roundSec * 1000;
+        this.roundEndMs = this.voiceTestMode ? Number.POSITIVE_INFINITY : (ri + 1) * this.roundSec * 1000;
         this.lastWord = '';
         this.lastWordMs = -Infinity;
         this.popupLife = 0;
@@ -322,7 +445,8 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
         this.toothAnim = 0;
         this.pulseT = 0;
         this.refreshMarkers();
-        if (this.mode === 'KEYWORD' && this.keywordReady) {
+        this.armActiveRoundKeywords();
+        if (this.mode === 'KEYWORD' && this.keywordBuilt) {
             this.setListeningStatus();
         }
         else {
@@ -338,59 +462,106 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
     setListeningStatus() {
         if (!this.heardPopup)
             return;
-        this.setText(this.heardPopup, 'Đang nghe…');
-        this.heardPopup.setEnabledInHierarchy(true);
+        // Only claim listening when detector is enabled (enabled applies next update)
+        if (this.keywordEnabled) {
+            this.setText(this.heardPopup, 'Đang nghe…');
+            this.heardPopup.setEnabledInHierarchy(true);
+        }
+        else {
+            this.setText(this.heardPopup, 'Đang bật mic…');
+            this.heardPopup.setEnabledInHierarchy(true);
+        }
         if (this.expectHint) {
             const list = this.keywords[this.letters[this.roundId]] || [];
-            this.setText(this.expectHint, list.join(' · '));
+            this.setText(this.expectHint, 'Chúc Tết với một trong các từ sau: ' + list.join(' · '));
             this.expectHint.setEnabledInHierarchy(true);
         }
+        if (this.modeLabel) {
+            this.modeLabel.setEnabledInHierarchy(true);
+            this.setText(this.modeLabel, 'Chữ ' + this.letters[this.roundId]);
+        }
         this.popupLife = 0;
-        this.statusIdle = true;
     }
-    applyDetected(id, raw, nowMs) {
-        if (this.state !== 'PLAY' || this.mode !== 'KEYWORD')
+    /**
+     * KEYWORD rule: any armed word in the hit list scores at most 1 point for the round.
+     * Prefer a word belonging to the current letter when several match.
+     * Does not verify first letter of a free-form sentence.
+     */
+    applyDetected(id, raw, nowMs, gen) {
+        if (this.state !== 'PLAY' || this.mode !== 'KEYWORD') {
+            this.pushQa(nowMs, raw, '', false, 'ignored_state');
             return null;
-        if (id !== this.listenToken || this.roundPassed)
+        }
+        if (gen !== this.callbackGen) {
+            this.pushQa(nowMs, raw, '', false, 'stale_generation');
             return null;
-        if (!Number.isFinite(nowMs) || nowMs < this.roundStartMs || nowMs >= this.roundEndMs)
+        }
+        if (id !== this.listenToken || this.roundPassed) {
+            this.pushQa(nowMs, raw, '', false, id !== this.listenToken ? 'stale_token' : 'already_matched');
             return null;
+        }
+        if (!this.voiceTestMode) {
+            if (!Number.isFinite(nowMs) || nowMs < this.roundStartMs || nowMs >= this.roundEndMs) {
+                this.pushQa(nowMs, raw, '', false, 'outside_round_window');
+                return null;
+            }
+        }
         const list = Array.isArray(raw) ? raw : typeof raw === 'string' ? raw.split(',') : [];
-        const words = [];
+        const rawWords = [];
         for (let i = 0; i < list.length; i++) {
             if (typeof list[i] !== 'string')
                 continue;
-            const w = this.norm(list[i]);
-            if (this.wordToLetter.has(w))
+            rawWords.push(list[i]);
+        }
+        const words = [];
+        for (let i = 0; i < rawWords.length; i++) {
+            const w = this.norm(rawWords[i]);
+            if (!w)
+                continue;
+            if (!this.armedSet.has(w))
+                continue;
+            if (words.indexOf(w) < 0)
                 words.push(w);
         }
-        if (!words.length)
-            return null; // never invent tokens
-        const letter = this.letters[this.roundId];
-        const word = words.find((w) => this.wordToLetter.get(w) === letter) || words[0];
-        if (word === this.lastWord && nowMs - this.lastWordMs < 650)
+        if (!words.length) {
+            this.pushQa(nowMs, rawWords, '', false, 'no_armed_keyword');
             return null;
+        }
+        const letter = this.letters[this.roundId];
+        let word = words[0];
+        for (let i = 0; i < words.length; i++) {
+            if (this.wordToLetter.get(words[i]) === letter) {
+                word = words[i];
+                break;
+            }
+        }
+        if (word === this.lastWord && nowMs - this.lastWordMs < 650) {
+            this.pushQa(nowMs, rawWords, word, false, 'debounce_same_word');
+            return null;
+        }
         this.lastWord = word;
         this.lastWordMs = nowMs;
         const match = this.wordToLetter.get(word) === letter;
         if (match) {
             this.roundPassed = true;
+            this.roundPhase = 'matched';
             this.matches[this.roundId] = true;
+            this.missed[this.roundId] = false;
+            this.spawnRewardEnvelope();
+            this.mascotPulse = 0.45;
         }
-        return {
-            word,
-            match,
-            label: 'Nghe được “' + word + '”',
-            hint: match ? 'Khớp ' + letter : 'Thử lại với ' + letter,
-            hideAt: Math.min(nowMs + 1100, this.roundEndMs),
-        };
+        const label = match ? '✓ ' + this.capitalizeWord(word) : 'Nghe được “' + word + '” · Thử lại với ' + letter;
+        const hint = match ? 'Chuẩn rồi!' : '';
+        const hideAt = this.voiceTestMode ? nowMs + 1100 : Math.min(nowMs + 1100, this.roundEndMs);
+        this.pushQa(nowMs, rawWords, word, match, match ? 'accepted_match' : 'accepted_retry');
+        return { word, match, label, hint, hideAt, rawWords, reason: match ? 'accepted_match' : 'accepted_retry' };
     }
-    commitFeedback(fb) {
-        const t0 = this.playClockMs;
-        this.setText(this.heardPopup, fb.label + String.fromCharCode(10) + fb.hint);
+    commitFeedback(fb, receiveMs, receiveFrame) {
+        const line = fb.hint ? fb.label + String.fromCharCode(10) + fb.hint : fb.label;
+        this.setText(this.heardPopup, line);
         if (this.heardPopup)
             this.heardPopup.setEnabledInHierarchy(true);
-        if (this.expectHint)
+        if (this.expectHint && fb.match)
             this.expectHint.setEnabledInHierarchy(false);
         this.popupHideAt = fb.hideAt;
         this.popupLife = Math.max(0.05, (fb.hideAt - this.playClockMs) / 1000);
@@ -398,12 +569,81 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
         this.updatePopupScale();
         if (fb.match)
             this.refreshMarkers();
-        const tUi = this.playClockMs;
-        console.log('[Game] ui_commit word=' + fb.word + ' match=' + fb.match + ' dtMs=' + (tUi - t0).toFixed(1) + ' session=' + this.sessionId + ' round=' + this.roundId);
+        console.log('[Game] ui_commit word=' +
+            fb.word +
+            ' match=' +
+            fb.match +
+            ' recvMs=' +
+            receiveMs.toFixed(1) +
+            ' frame=' +
+            receiveFrame +
+            ' session=' +
+            this.sessionId +
+            ' round=' +
+            this.roundId);
+    }
+    pushQa(nowMs, raw, chosen, accepted, reason) {
+        const rawStr = Array.isArray(raw) ? raw.join('|') : String(raw == null ? '' : raw);
+        this.qaHits.push({
+            t: nowMs,
+            session: this.sessionId,
+            round: this.roundId,
+            armed: this.armedWords.join('|'),
+            raw: rawStr,
+            chosen: chosen,
+            accepted: accepted,
+            reason: reason,
+        });
+        if (this.qaHits.length > 5)
+            this.qaHits.shift();
+        if (this.showDebugOverlay || this.voiceTestMode)
+            this.refreshQaOverlay();
+    }
+    refreshQaOverlay() {
+        if (!this.debugText)
+            return;
+        if (!(this.showDebugOverlay || this.voiceTestMode)) {
+            this.hideDebug();
+            return;
+        }
+        this.debugText.setEnabledInHierarchy(true);
+        const lines = [
+            'QA arm=' + this.keywordArmMode + ' miss=' + this.missTotal,
+            'built=' + this.keywordBuilt + ' en=' + this.keywordEnabled + ' obs=' + this.keywordObserved,
+        ];
+        for (let i = 0; i < this.qaHits.length; i++) {
+            const h = this.qaHits[i];
+            lines.push('#' +
+                i +
+                ' t=' +
+                Math.round(h.t) +
+                ' r' +
+                h.round +
+                ' ' +
+                (h.accepted ? 'OK' : 'NO') +
+                ' ' +
+                h.chosen +
+                ' [' +
+                h.raw +
+                '] ' +
+                h.reason);
+        }
+        this.setText(this.debugText, lines.join(String.fromCharCode(10)));
+    }
+    capturePopupSize() {
+        if (this.popupSizeCaptured || !this.heardPopup)
+            return;
+        const st = this.heardPopup.getComponent('ScreenTransform');
+        if (st && st.sizeDelta) {
+            this.popupBaseW = st.sizeDelta.x;
+            this.popupBaseH = st.sizeDelta.y;
+            this.popupSizeCaptured = true;
+        }
     }
     updatePopupScale() {
         if (!this.heardPopup)
             return;
+        this.capturePopupSize();
         const st = this.heardPopup.getComponent('ScreenTransform');
         if (!st)
             return;
@@ -414,10 +654,17 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
         }
         st.sizeDelta = new APJS.Vector2f(this.popupBaseW * s, this.popupBaseH * s);
     }
+    markTrailingMisses() {
+        for (let i = 0; i < 3; i++) {
+            if (!this.matches[i])
+                this.missed[i] = true;
+        }
+        this.refreshMarkers();
+    }
     showResult() {
         this.listenToken += 1;
-        if (this.keywordDetector)
-            this.keywordDetector.enabled = false;
+        this.callbackGen += 1;
+        this.setDetectorEnabled(false);
         if (this.volumeDetector)
             this.volumeDetector.enabled = false;
         if (this.heardPopup)
@@ -427,37 +674,48 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
         this.state = 'RESULT';
         if (this.mode === 'KEYWORD') {
             const n = this.matches.filter(Boolean).length;
-            this.setText(this.resultLabel, 'Khớp từ khóa ' + n + '/3');
+            this.setText(this.resultLabel, this.resultCopy(n));
             if (this.resultLabel)
                 this.resultLabel.setEnabledInHierarchy(true);
         }
         else if (this.resultLabel) {
-            this.resultLabel.setEnabledInHierarchy(false);
+            this.setText(this.resultLabel, 'Hết 15 giây');
+            this.resultLabel.setEnabledInHierarchy(true);
         }
         if (this.modeLabel)
             this.modeLabel.setEnabledInHierarchy(false);
         this.showScreen('RESULT');
-        console.log('[Game] RESULT mode=' + this.mode + ' matches=' + this.matches.map((m) => (m ? 1 : 0)).join(''));
+        console.log('[Game] RESULT mode=' + this.mode + ' matches=' + this.matches.map((m) => (m ? 1 : 0)).join('') + ' missEvents=' + this.missTotal);
+    }
+    resultCopy(n) {
+        if (n >= 3)
+            return 'Dẻo miệng hết ý! · 3/3';
+        if (n === 2)
+            return 'Khéo chúc quá! · 2/3';
+        if (n === 1)
+            return 'Thử thêm lần nữa! · 1/3';
+        return 'Chưa nhận được từ khóa · 0/3';
     }
     resetToReady() {
         this.listenToken += 1;
-        if (this.keywordDetector)
-            this.keywordDetector.enabled = false;
-        if (this.volumeDetector) {
-            this.volumeDetector.enabled = true;
-            this.volumeSum = 0;
-            this.volumeSamples = 0;
-        }
+        this.callbackGen += 1;
+        this.detectorWaiting = false;
+        this.setDetectorEnabled(false);
+        if (this.volumeDetector)
+            this.volumeDetector.enabled = false;
         this.state = 'READY';
         this.elapsed = 0;
         this.playClockMs = 0;
         this.roundId = -1;
         this.matches = [false, false, false];
+        this.missed = [false, false, false];
         this.touchLocked = false;
         this.roundPassed = false;
+        this.roundPhase = 'idle';
         this.popupLife = 0;
         this.lastWord = '';
         this.lastWordMs = -Infinity;
+        this.qaHits = [];
         for (let i = 0; i < this.envelopeLife.length; i++)
             this.envelopeLife[i] = 0;
         for (const e of this.envelopes)
@@ -468,17 +726,27 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
             this.expectHint.setEnabledInHierarchy(false);
         this.hideDebug();
         this.applyStartupMode();
-        this.setText(this.titleText, 'DẺO MIỆNG ĂN TẾT');
+        this.applyDecorVisibility();
+        this.setText(this.titleText, 'DẺO MIỆNG ĂN TẾT!');
+        // StartButton texture already carries CTA — do not duplicate on ModeLabel
         if (this.modeLabel) {
-            this.modeLabel.setEnabledInHierarchy(true);
-            if (this.mode === 'KEYWORD' && this.keywordReady)
-                this.setText(this.modeLabel, 'Chạm để bắt đầu');
-            else if (this.mode === 'TIMED')
-                this.setText(this.modeLabel, 'Chơi theo giờ, không chấm giọng nói');
-            else
-                this.setText(this.modeLabel, 'Đang chuẩn bị mic…');
+            this.modeLabel.setEnabledInHierarchy(false);
+            this.setText(this.modeLabel, '');
         }
         this.showScreen('READY');
+    }
+    applyDecorVisibility() {
+        const show = !(this.voiceTestMode && this.voiceTestHideDecor);
+        if (this.hatRoot)
+            this.hatRoot.setEnabledInHierarchy(show);
+        if (this.tooth)
+            this.tooth.setEnabledInHierarchy(show);
+    }
+    voiceTestCycleLetter() {
+        this.voiceTestLetterIdx = (this.voiceTestLetterIdx + 1) % 3;
+        this.letters = ['T', 'S', 'M'];
+        this.enterRound(this.voiceTestLetterIdx);
+        console.log('[Game] voice_test letter=' + this.letters[this.voiceTestLetterIdx]);
     }
     hideDebug() {
         if (this.debugText) {
@@ -500,6 +768,10 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
         return Math.min(2, Math.floor(this.elapsed / this.roundSec));
     }
     updateTimer() {
+        if (this.voiceTestMode) {
+            this.setText(this.timerText, 'TEST');
+            return;
+        }
         const left = Math.ceil(Math.max(0, this.durationSec - this.elapsed));
         if (left === this.lastShownSec)
             return;
@@ -514,6 +786,17 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
         const st = this.tooth.getComponent('ScreenTransform');
         if (st)
             st.anchoredPosition = new APJS.Vector2f(this.toothX, y);
+    }
+    updateMascot(dt) {
+        if (this.mascotPulse <= 0 || !this.tooth)
+            return;
+        this.mascotPulse -= dt;
+        const st = this.tooth.getComponent('ScreenTransform');
+        if (!st)
+            return;
+        const u = Math.max(0, this.mascotPulse / 0.45);
+        const bounce = Math.sin((1 - u) * Math.PI) * 12;
+        st.anchoredPosition = new APJS.Vector2f(this.toothX, this.toothToY + bounce);
     }
     updatePulse(dt) {
         if (this.pulseT >= 0.25)
@@ -535,13 +818,8 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
         }
         st.sizeDelta = new APJS.Vector2f(96 * scale, 96 * scale);
     }
-    maybeSpawnEnvelope() {
-        if (!this.volumeDetector || this.micDenied)
-            return;
-        const thr = this.volumeBaseline + 0.05;
-        if (this.lastVol <= thr)
-            return;
-        if (this.elapsed - this.lastEnvelopeAt < 0.25 && this.lastEnvelopeAt >= 0)
+    spawnRewardEnvelope() {
+        if (this.elapsed - this.lastEnvelopeAt < 0.2 && this.lastEnvelopeAt >= 0)
             return;
         const idx = this.envelopeIdx % this.envelopes.length;
         const e = this.envelopes[idx];
@@ -576,14 +854,17 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
             const img = this.markerImgs[i];
             if (!img)
                 continue;
-            if (i < this.roundId || (i === this.roundId && this.matches[i]))
+            const visited = i < this.roundId || (i === this.roundId && this.state === 'PLAY') || this.matches[i] || this.missed[i];
+            if (this.matches[i])
                 img.texture = this.texDone;
-            else if (i === this.roundId)
+            else if (i === this.roundId && this.state === 'PLAY' && !this.roundPassed)
                 img.texture = this.texActive;
+            else if (i === this.roundId && this.roundPassed)
+                img.texture = this.texDone;
             else
                 img.texture = this.texPending;
             const letterObj = [this.markerLetter0, this.markerLetter1, this.markerLetter2][i];
-            if (i <= this.roundId)
+            if (visited)
                 this.setText(letterObj, this.letters[i]);
             else
                 this.setText(letterObj, '?');
@@ -610,6 +891,15 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
         catch (_e) { }
         return t;
     }
+    capitalizeWord(w) {
+        if (!w)
+            return w;
+        return w.charAt(0).toUpperCase() + w.slice(1);
+    }
+    isPrimaryButtonTouch(y) {
+        // Start/Replay at anchoredY≈-324 on 1280 canvas → ~0.70–0.86 from top
+        return y > 0.68 && y < 0.88;
+    }
     setText(obj, value) {
         if (!obj)
             return;
@@ -630,16 +920,28 @@ let GameManager = class GameManager extends APJS.BasicScriptComponent {
 };
 __decorate([
     serializeProperty,
-    tooltip('Force KEYWORD + fixed T/S/M for phone QA')
+    tooltip('Force KEYWORD + fixed T/S/M for phone QA (not a debug overlay)')
 ], GameManager.prototype, "useTestConfig", void 0);
 __decorate([
     serializeProperty,
-    tooltip('Allow timed play only after mic/keyword unavailable')
+    tooltip('Allow timed play only after explicit notice when keyword unavailable')
 ], GameManager.prototype, "allowTimedFallback", void 0);
 __decorate([
     serializeProperty,
-    tooltip('Never show technical debug overlay on camera')
+    tooltip('Never show technical debug overlay on camera in play build')
 ], GameManager.prototype, "showDebugOverlay", void 0);
+__decorate([
+    serializeProperty,
+    tooltip('VOICE_TEST_MODE: continuous listen, manual T/S/M, no timer (off by default)')
+], GameManager.prototype, "voiceTestMode", void 0);
+__decorate([
+    serializeProperty,
+    tooltip('ALL_RUN (default) arms all round keywords; ACTIVE_ROUND swaps targetKeywords per round')
+], GameManager.prototype, "keywordArmMode", void 0);
+__decorate([
+    serializeProperty,
+    tooltip('Hide hat / lì xì / mascot in VOICE_TEST_MODE')
+], GameManager.prototype, "voiceTestHideDecor", void 0);
 __decorate([
     serializeProperty
 ], GameManager.prototype, "texPending", void 0);

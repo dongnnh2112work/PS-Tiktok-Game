@@ -1,0 +1,56 @@
+# Cursor Agent · P/S Dẻo miệng ăn Tết · V3
+
+Thực hiện trọn gói audit, sửa trực tiếp, test và báo cáo bằng tiếng Việt trong cùng một lần chạy. Đây là yêu cầu độc lập thay thế prompt V3 và audit trước. Không dừng ở kế hoạch. Mục tiêu là kiểm chứng nhận từ khóa tiếng Việt trên điện thoại, giữ game 15 giây, làm rõ phản hồi và sửa UI.
+
+## 1. Đúng project, đúng phiên bản
+
+- Repo dongnnh2112work/PS-Tiktok-Game, mốc đã đọc 400db4d2d504c48a522dd15ccc4cbaf62014cb1d. Kiểm tra HEAD, git status, hướng dẫn repo và diff local trước khi sửa. Nếu khác mốc, đối chiếu theo tên hàm, không checkout đè công việc của người dùng. Không push, publish, submit hoặc reset. Giữ bản sao các file scene cần sửa ngoài thư mục import.
+- Project chạy là PS_Game1_EH/effect.ehproj. Các đường dẫn dưới đây tương đối với PS_Game1_EH. Đọc Assets/Scripts/GameManager.ts, Assets/Scripts/SpeechFeasibilityProbe.ts, Assets/main.scene, Translations/, REPORT.md, SETUP.md và Library/CompiledScripts/Types/AudioComponent.d.ts. Xác minh phiên bản Editor đang cài so với 5.17.0 trong repo.
+- PS_Game1/logic, PS_Game1/patch_ref, PS_Game1_Patch và config/game.json là tài liệu hoặc logic tham khảo. Sửa runtime thực tế. Không sửa tay Library/CompiledScripts, Record, outputs hoặc bản JS sinh tự động. Ưu tiên công cụ Editor sẵn có khi sửa scene, translation và binding. Giữ GUID và các liên kết. Nếu thiếu Editor, hoàn thành phần code/test an toàn và ghi chính xác từng thao tác Editor còn thiếu, không báo đã làm.
+- Bảo toàn nhận diện mũ, mascot, tài nguyên xanh và vàng. Không thêm dịch vụ ngoài, quyền mới hoặc ghi/lưu âm thanh. Không làm lại toàn project.
+
+## 2. Dữ liệu tái hiện từ clip, không cần file video để bắt đầu
+
+| Ván | Chữ | Lời đọc | Quan sát |
+|---|---|---|---|
+| 1 | T | Tết ơi Tết à | Không ghi điểm |
+| 1 | S | Sung sướng như tiên | Không ghi điểm, câu sát biên |
+| 1 | M | Mạnh khỏe mỗi ngày | Không ghi điểm, tổng 0/3 |
+| 2 | T | Tiền tài đầy ắp | Không ghi điểm |
+| 2 | S | Trước khi nói câu S, khoảng giây 28 | Popup “may” và yêu cầu thử lại với S |
+| 2 | S | Sung sướng đủ đầy | Nhận “sung” |
+| 2 | M | Mạnh mẽ may mắn | Nhận “may”, tổng 2/3 |
+
+Đây là quan sát 2 ván. Chưa biết nguồn của “may”, chưa có độ trễ engine, chưa thể quy lỗi cho mic, FPS, ngôn ngữ hoặc callback cũ. Không tối ưu bằng cách gán sẵn đáp án cho clip.
+
+## 3. P0 · Kiểm soát đúng dữ liệu nhận diện
+
+- onInit đã build một KeywordDetector, đăng ký một handler và onDestroy có off. Duy trì một chủ sở hữu detector. Kiểm tra binding thực tế trước khi kết luận có hai listener. Build thành công chỉ chứng minh tạo được detector. Tách built, enabled, observed event, mic permission nếu có API, error và unknown. Không hiển thị “Đang nghe…” khi detector chưa hoạt động. Khi bắt đầu, bật sớm và đợi tín hiệu hoạt động được hỗ trợ với timeout hữu hạn trước khi chạy đồng hồ. KeywordMiss có thể chứng minh luồng event chạy, không chứng minh mic đã được cấp quyền.
+- Theo AudioComponent.d.ts, KeywordHit trả event.args[0] kiểu string[] chứa từ khớp, KeywordMiss không có tham số và có thể phát mỗi update. enabled có hiệu lực ở update tiếp theo. targetKeywords thay thế danh sách ngay. Không đoán ID, confidence, transcript, timestamp nguồn hay thứ tự người nói. Không dùng Miss như một lần trả lời sai. Không sinh từ giả. Kiểm tra payload trước khi lọc, lưu nguyên danh sách hit trong QA. Không dùng volume để xác nhận đúng.
+- GameManager.armKeywordsForRun đang đăng ký chung 10 từ T/S/M. rebuildWordIndex lại bao gồm cả P/A. Lọc theo danh sách thực sự đã arm. Giữ nguyên từ và thứ tự làm baseline T [tài, tết, tiền, tấn], S [sức, sung, sống], M [may, mạnh, mừng]. Giữ P [phát, phúc, phú], A [an] cho random sau QA. Dùng một cấu hình runtime, chuẩn hoá lowercase, trim, giữ dấu. Giữ guard normalize vì runtime cũ từng thiếu hàm này. Test trường hợp không có normalize. Không tự gộp từ khác dấu.
+- Thêm lựa chọn QA ALL_RUN và ACTIVE_ROUND trên cùng detector. ALL_RUN là baseline và cho phép báo từ sai thuộc nhóm khác. ACTIVE_ROUND chỉ đổi targetKeywords khi vào lượt, không rebuild, chỉ cho từ đang arm đi qua. Nếu không có hit thì không biết người chơi đã nói gì, không hiện lỗi bịa. Giữ ALL_RUN mặc định cho tới khi có số đo. So sánh hai chế độ với cùng câu và cùng điều kiện.
+- applyDetected hiện ưu tiên từ đúng trong mảng dù đứng sau. Khai báo rõ luật KEYWORD là có từ trong danh sách, chỉ tính 1 điểm mỗi lượt. Với nhiều từ lưu toàn bộ mảng trong QA và chỉ nêu từ thực sự được chọn trên UI. Không tuyên bố đã kiểm tra chữ đầu câu. “Chúc bạn tài lộc đầy nhà” có thể match T dù bắt đầu bằng C. “Thành công rực rỡ” bắt đầu bằng T nhưng ngoài list. Báo rõ giới hạn cho brand. Không đưa logic so ký tự từ transcript giả vào build.
+
+## 4. P0 · Biên lượt, replay và chẩn đoán
+
+- GameManager.ts dòng 103–110 lấy token và playClockMs ngay khi callback đến rồi so với state hiện tại ở applyDetected. Token hiện tại không xác minh được lúc phát âm. Mock tại 5200 ms cho thấy gọi applyDetected với token T cũ bị loại, nhưng gọi handler thật với ['may'] tạo popup sai ở S. Đây là ca tái hiện đường xử lý, không chứng minh nguyên nhân của “may”.
+- Giữ 3 lượt cố định [0,5000), [5000,10000), [10000,15000) ms sau khi sẵn sàng. Tách state chuẩn bị, đang nghe, đã đạt, hết lượt, kết quả. Chỉ dùng một đồng hồ gameplay. Xử lý dt lớn và thứ tự event/update, điểm không bị cộng hai lần. Khóa ngay khi đúng. Cho retry ngay sau sai. Dọn popup, animation, dữ liệu chống lặp, volume cũ và callback đang chờ khi replay, RecordStart, reset, destroy. Không để reset ngầm làm mất ván khi bắt đầu quay, kiểm tra luồng quay thực tế.
+- Bảo vệ callback ứng dụng bị trễ bằng generation gắn khi tạo công việc. Nếu API thực có mốc phát âm hoặc request ID, dùng để đối chiếu. Nếu chỉ có thời điểm nhận, ghi rõ giới hạn. Đừng đổi tên listenToken rồi tuyên bố đã giải quyết. Kiểm tra hit lặp liên tiếp qua biên và sau replay. Phân biệt hit kéo dài với lần nói mới bằng chuỗi sự kiện nếu xác minh được. Ghi hit nghi ngờ vào QA. Không áp khoảng câm dài hoặc tự cộng điểm cho lượt trước. Giải thích trade-off nếu đề xuất khoảng bảo vệ. Kiểm tra debounce 650 ms đang chỉ áp cùng từ, không chặn từ đúng khác.
+- commitFeedback dòng 394–405 đọc playClockMs hai lần trong cùng callback, dtMs=0 không đo độ trễ. Bỏ chỉ số gây hiểu nhầm. Dùng clock thực có sẵn nếu đã xác minh, hoặc đếm frame. Tách thời điểm callback, ghi UI, update kế tiếp và thời điểm thực sự nhìn thấy. Nếu thiếu timestamp âm thanh, dùng video có tiếng để đo từ lúc kết thúc từ khóa tới frame popup đầu tiên, ghi N/A khi không đo được.
+- Chế độ VOICE_TEST_MODE tắt mặc định, nghe liên tục, chuyển T/S/M thủ công, reset lịch sử, chọn ALL_RUN/ACTIVE_ROUND, không chạy timer, có thể tắt riêng mũ, lì xì, mascot. SpeechFeasibilityProbe hiện hardcode P và khóa sau hit đầu. Tái sử dụng UI nếu hữu ích, dùng chung đường nhận với game, không khởi chạy detector song song. Tách useTestConfig (cố định T/S/M) khỏi debug. Không để bảng config lọt vào bản chơi.
+- Hiện 5 hit gần nhất trong QA, thời điểm nhận, session, lượt, danh sách arm, raw words, từ được chọn, accepted/ignored và lý do. Đếm Miss tổng hợp, không log từng frame. Tắt log dày trong bản chơi. Khi lỗi detector, QA báo lỗi rõ và cho thử lại. Không âm thầm chuyển TIMED. Nếu cho phép chơi theo giờ thì thông báo trước khi chuyển và không hiện điểm giọng nói.
+
+## 5. P1 · UI thực tế và phản hồi
+
+- TitleText đã được set tiếng Việt trong resetToReady. Kiểm tra tính năng dịch tự động và Translations/6937373089918825187_13053375209537191611.json (DIET DIET DIET), 3840060300698035522_1885332443821436063.json (Touch to get started), 9460290974520329084_9987824183031041443.json (Match keywords 0 / 3). Giữ tiếng Việt cho HUD và thương hiệu kể cả trên TikTok locale en. Dùng thiết lập localization theo text được Editor hỗ trợ, tránh bản dịch tự sinh lại khi build. Kiểm tra cả vi và en, cả điểm động 0–3. Không xóa toàn bộ Translations.
+- Trong Assets/main.scene, PromptLetter #40 y=-360 cao 100, HeardPopup #127 y=-340 cao 75 và ExpectHint #126 y=-410. Kiểm tra vị trí sau transform cha #125. updatePopupScale còn ghi đè kích thước 560×90. Tách banner, chữ lớn, thanh 5 giây, phản hồi và gợi ý thành vùng không chồng nhau kể cả popup hai dòng. Lấy kích thước gốc từ scene, không ghi đè cố định. Hạn chế che miệng/mắt, kiểm tra safe area 9:16 và máy dài. Chỉnh mũ nhỏ khoảng 10% nếu còn cắt cánh. onTouch đang dùng dải y cố định, đồng bộ vùng nhấn với nút Start/Replay sau đổi layout. Chơi lại một chạm.
+- READY dùng “DẺO MIỆNG ĂN TẾT!” và nút “CHẠM ĐỂ BẮT ĐẦU”. Không lặp thêm cùng lời mời. Với KEYWORD ghi “Chúc Tết với một trong các từ sau” kèm chữ và các từ đủ lớn để đọc. Giữ chữ mục tiêu xuyên suốt. Khi đúng hiện “✓ Tết” và “Chuẩn rồi!”, giữ dấu đạt đến hết lượt. Khi sai có hit thật hiện “Nghe được ‘may’ · Thử lại với S” khoảng 1 giây, cho nói tiếp ngay. Khi không có hit dùng “Chưa nhận được từ khóa”. Không để popup cũ đè chữ mới. Với hit sát biên giữ kết quả trên marker.
+- refreshMarkers đang dùng texDone cho mọi lượt đã qua. Phân biệt chờ, đang chơi, đạt, bỏ lỡ. maybeSpawnEnvelope hiện phụ thuộc âm lượng. Chuyển hiệu ứng thưởng sang lần match đầu, thêm nhún mascot, không thưởng khi chỉ có tiếng ồn. Dùng lại pool, cache transform, tránh cấp phát mỗi frame. Tắt volume khi không cần. Không khẳng định đã tăng FPS nếu chưa đo.
+- RESULT đưa thẻ xuống dưới mặt, kiểm tra chữ in sẵn trên texture. Gộp điểm vào thẻ, không để dòng debug trên trán. Ví dụ “Dẻo miệng hết ý! · 3/3”, “Khéo chúc quá! · 2/3”, “Thử thêm lần nữa! · 1/3”, “Chưa nhận được từ khóa · 0/3”. Không dùng chữ đạt cho TIMED. Bản demo 15 giây, chưa thêm tự động chuyển sớm.
+
+## 6. Kiểm thử và bàn giao
+
+1. Thêm regression test chạy chính logic runtime qua mock APJS hoặc module dùng chung. Không chỉ chạy lại patch_ref/test.mjs hay qa/logic.test.mjs vì chúng dùng bản logic khác. Test qua onKeywordHit, không chỉ gọi applyDetected với token tự truyền. Bao phủ 4999/5000/5001, 9999/10000, 14999/15000 ms, ['may'] ở 5200 ms cho cả hai chế độ, ['tết','sung'], mảng rỗng, từ ngoài nhóm, lặp hit qua biên, đúng sau sai, replay, detector lỗi, TIMED, RecordStart. Không giả định mock chứng minh khả năng nghe tiếng Việt.
+2. Chạy test, typecheck/build nếu môi trường hỗ trợ, kiểm tra diff và bindings. Ghi lệnh cùng kết quả thật. Tạo QA_TEST_MATRIX.csv với ít nhất 30 tình huống, gồm 6 câu clip, hai ví dụ phân biệt luật, nói sát biên, im lặng, tiếng ồn và replay. Ghi tiêu chí keyword và chữ đầu riêng. Để trống số liệu chưa đo. Hướng dẫn chạy cùng bộ câu ở hai cấu hình detector, sau đó so gameplay bật/tắt hiệu ứng. Báo tỷ lệ nhận đúng trên câu có từ hợp lệ, nhận nhầm trên mẫu âm tính, lỗi qua lượt và độ trễ riêng. Mục tiêu thử nghiệm ≥90% câu có keyword, 0 cộng trùng, 0 điểm khi im lặng, ≥30 FPS, phản hồi sau từ khóa dưới 500 ms, không cam kết trước.
+3. Viết AUDIT_REPORT.md, CHANGELOG_V3.md, VOICE_TEST_GUIDE.md và FEASIBILITY_REPORT.md trong một thư mục docs/V3 ngoài Assets. Nêu bằng chứng file/hàm, vấn đề đã sửa, giả thuyết chưa kiểm chứng, thao tác Editor nếu có, cách tạo preview mới và test trên TikTok. Phân biệt nhận keyword, kiểm tra chữ đầu tự do và chỉ bắt âm lượng.
+4. Kết thúc với tóm tắt ngắn bằng tiếng Việt, danh sách file thay đổi, kết quả test thực tế, cách bật QA và 3 bước test điện thoại ưu tiên. Không báo sẵn sàng bàn giao brand nếu chưa kiểm chứng trên máy.

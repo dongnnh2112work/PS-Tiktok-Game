@@ -1,6 +1,6 @@
 {
   "name": "Untitled",
-  "lastModified": "Sat, 12 Dec 2026 08:15:04 GMT",
+  "lastModified": "Sun, 13 Dec 2026 03:38:37 GMT",
   "version": "5.17.0",
   "renderNames": {
     "0": "Default Layer",
@@ -68,8 +68,8 @@
     "62": "Layer 62",
     "63": "Layer 63"
   },
-  "durationToCreate": 2296183,
-  "durationCreation": 2296183,
+  "durationToCreate": 72109333,
+  "durationCreation": 36894516,
   "durationBackground": 127611,
   "effectHint": "",
   "templateID": "templateID_none",
@@ -87,7 +87,7 @@
   },
   "projectID": "eb0fb4c7-9bcc-b12c-9199-96c03db9d9f9",
   "isNewCreatedProject": true,
-  "preUpgradeVersion": "0.11.0",
+  "preUpgradeVersion": "5.17.0",
   "orionSDKVersion": "9.8.0",
   "LastVideoInput": {
     "type": "preview_face",
@@ -108,5 +108,6 @@
   "effectUploadResult": {
     "uri": "/obj/tiktok-effect-public-us/effects/effect/YLJ3NwRY7v5PfZS7Ebij5o_572a0b6bd58c8f6254c8796217ffbc75",
     "url": "https://lf16-effect.tiktokcdn.com//obj/tiktok-effect-public-us/effects/effect/YLJ3NwRY7v5PfZS7Ebij5o_572a0b6bd58c8f6254c8796217ffbc75"
-  }
+  },
+  "fromNewUserGuide": false
 }

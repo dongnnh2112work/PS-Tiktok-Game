@@ -2,6 +2,8 @@
 
 Hướng dẫn gắn / mở lại prototype Effect House. **Không đăng, không nộp duyệt.**
 
+> **V3 (hiện hành):** audit/sửa/voice/UI — xem `docs/V3/` (`AUDIT_REPORT.md`, `VOICE_TEST_GUIDE.md`, `CHANGELOG_V3.md`, `FEASIBILITY_REPORT.md`, `QA_TEST_MATRIX.csv`). Regression: `node docs/V3/runtime_logic.test.mjs`.
+
 ## Môi trường đã dùng khi bàn giao
 
 | Hạng mục | Giá trị |

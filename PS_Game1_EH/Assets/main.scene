@@ -172,7 +172,7 @@ entities:
             _inner_input: !<str> P
             _lineBreakType: 1
             _loopAnimationAssetID: !<str> ""
-            _maxInputWords: 50
+            _maxInputWords: 0
             _outAnimationAssetID: !<str> ""
             _tabType: 0
             _textAdaptiveCanvasEnabled: false
@@ -321,7 +321,7 @@ entities:
             _inner_input: !<str> READY
             _lineBreakType: 1
             _loopAnimationAssetID: !<str> ""
-            _maxInputWords: 50
+            _maxInputWords: 0
             _outAnimationAssetID: !<str> ""
             _tabType: 0
             _textAdaptiveCanvasEnabled: false
@@ -472,7 +472,7 @@ entities:
             _inner_input: !<str> debug
             _lineBreakType: 1
             _loopAnimationAssetID: !<str> ""
-            _maxInputWords: 50
+            _maxInputWords: 0
             _outAnimationAssetID: !<str> ""
             _tabType: 0
             _textAdaptiveCanvasEnabled: false
@@ -667,7 +667,7 @@ entities:
         texture: {localId: 1, path: 61ca6bb9-f9dc-ed1a-8ada-6de6c36bb8af--61ca6bb9-f9dc-ed1a-8ada-6de6c36bb8af.png}
         opacity: 1
         color: {r: 1, g: 1, b: 1, a: 1}
-        size: {x: 24, y: 13.9}
+        size: {x: 21.6, y: 12.51}
         pivot: {x: 0.5, y: 0.22}
         flipX: false
         flipY: false
@@ -871,10 +871,10 @@ entities:
             _glowVAngle: 0
             _horizontalAlignment: 1
             _inAnimationAssetID: !<str> ""
-            _inner_input: !<str> DẺO MIỆNG ĂN TẾT
+            _inner_input: !<str> DẺO MIỆNG ĂN TẾT!
             _lineBreakType: 1
             _loopAnimationAssetID: !<str> ""
-            _maxInputWords: 50
+            _maxInputWords: 0
             _outAnimationAssetID: !<str> ""
             _tabType: 0
             _textAdaptiveCanvasEnabled: false
@@ -895,10 +895,10 @@ entities:
         letters:
           - __class: Letter
             name: !<str> ""
-            guid: {a: 18322505239450176683, b: 3565935404110380418}
+            guid: {a: 11259825466979555170, b: 15225005734620473251}
             utf8: !<str> D
-            initialPosition: {x: -3446.958, y: -23.51999}
-            position: {x: -3446.958, y: -23.51999}
+            initialPosition: {x: -3586.151, y: -23.51999}
+            position: {x: -3586.151, y: -23.51999}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -907,10 +907,10 @@ entities:
             letterStyle: {localId: 71}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 11331390685714825240, b: 10503237138853283997}
+            guid: {a: 13569109463088037447, b: 8255873211676531386}
             utf8: !<str> Ẻ
-            initialPosition: {x: -2925.995, y: 89.04001}
-            position: {x: -2925.995, y: 89.04001}
+            initialPosition: {x: -3065.188, y: 89.04001}
+            position: {x: -3065.188, y: 89.04001}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -919,10 +919,10 @@ entities:
             letterStyle: {localId: 71}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 15657152974052554034, b: 128640297612322464}
+            guid: {a: 10251795318397071337, b: 4325672347953962669}
             utf8: !<str> O
-            initialPosition: {x: -2373.499, y: -23.51996}
-            position: {x: -2373.499, y: -23.51996}
+            initialPosition: {x: -2512.692, y: -23.51996}
+            position: {x: -2512.692, y: -23.51996}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -931,10 +931,10 @@ entities:
             letterStyle: {localId: 71}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 17673433734914836351, b: 17234878062764808075}
+            guid: {a: 11695540619354231904, b: 10127206877700352900}
             utf8: !<str> " "
-            initialPosition: {x: -1948.711, y: -96.17993}
-            position: {x: -1948.711, y: -96.17993}
+            initialPosition: {x: -2087.904, y: -96.17993}
+            position: {x: -2087.904, y: -96.17993}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -943,10 +943,10 @@ entities:
             letterStyle: {localId: 71}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 955243252173718115, b: 8183644687711814529}
+            guid: {a: 9458633366608430460, b: 10785934035812309939}
             utf8: !<str> M
-            initialPosition: {x: -1484.477, y: -23.51999}
-            position: {x: -1484.477, y: -23.51999}
+            initialPosition: {x: -1623.67, y: -23.51999}
+            position: {x: -1623.67, y: -23.51999}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -955,10 +955,10 @@ entities:
             letterStyle: {localId: 71}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 6071656201291317267, b: 5804515715430880684}
+            guid: {a: 1677854760209161226, b: 12325943669558212799}
             utf8: !<str> I
-            initialPosition: {x: -996.6322, y: -23.51999}
-            position: {x: -996.6322, y: -23.51999}
+            initialPosition: {x: -1135.826, y: -23.51999}
+            position: {x: -1135.826, y: -23.51999}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -967,10 +967,10 @@ entities:
             letterStyle: {localId: 71}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 5422527314166833973, b: 10819043856071144605}
+            guid: {a: 14576683372530316882, b: 310263805921104542}
             utf8: !<str> Ệ
-            initialPosition: {x: -645.3611, y: -36.12}
-            position: {x: -645.3611, y: -36.12}
+            initialPosition: {x: -784.5545, y: -36.12}
+            position: {x: -784.5545, y: -36.12}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -979,10 +979,10 @@ entities:
             letterStyle: {localId: 71}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 18035145210604442268, b: 17763946649538070462}
+            guid: {a: 16091336828073561913, b: 4771984953486764964}
             utf8: !<str> N
-            initialPosition: {x: -126.885, y: -23.51999}
-            position: {x: -126.885, y: -23.51999}
+            initialPosition: {x: -266.0784, y: -23.51999}
+            position: {x: -266.0784, y: -23.51999}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -991,10 +991,10 @@ entities:
             letterStyle: {localId: 71}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 15081460139007927093, b: 8209713740002524596}
+            guid: {a: 11045552105324621891, b: 258534071146811033}
             utf8: !<str> G
-            initialPosition: {x: 488.9917, y: -23.93997}
-            position: {x: 488.9917, y: -23.93997}
+            initialPosition: {x: 349.7983, y: -23.93997}
+            position: {x: 349.7983, y: -23.93997}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1003,10 +1003,10 @@ entities:
             letterStyle: {localId: 71}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 12703966874785237338, b: 2113882407950868882}
+            guid: {a: 5638771099161474607, b: 17688670696908448428}
             utf8: !<str> " "
-            initialPosition: {x: 883.3438, y: -96.17993}
-            position: {x: 883.3438, y: -96.17993}
+            initialPosition: {x: 744.1504, y: -96.17993}
+            position: {x: 744.1504, y: -96.17993}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1015,10 +1015,10 @@ entities:
             letterStyle: {localId: 71}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 17532333094845639633, b: 5232671039088795031}
+            guid: {a: 16738030543931625571, b: 5689194398132222886}
             utf8: !<str> Ă
-            initialPosition: {x: 1261.478, y: 52.49997}
-            position: {x: 1261.478, y: 52.49997}
+            initialPosition: {x: 1122.285, y: 52.49997}
+            position: {x: 1122.285, y: 52.49997}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1027,10 +1027,10 @@ entities:
             letterStyle: {localId: 71}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 3624597728856979918, b: 8472921260033298835}
+            guid: {a: 17459153578177944082, b: 9259470899309496750}
             utf8: !<str> N
-            initialPosition: {x: 1853.948, y: -23.51999}
-            position: {x: 1853.948, y: -23.51999}
+            initialPosition: {x: 1714.754, y: -23.51999}
+            position: {x: 1714.754, y: -23.51999}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1039,10 +1039,10 @@ entities:
             letterStyle: {localId: 71}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 13998784152492685207, b: 11793788772416406943}
+            guid: {a: 8882113726021101384, b: 9991711483225606791}
             utf8: !<str> " "
-            initialPosition: {x: 2243.159, y: -96.17993}
-            position: {x: 2243.159, y: -96.17993}
+            initialPosition: {x: 2103.965, y: -96.17993}
+            position: {x: 2103.965, y: -96.17993}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1051,10 +1051,10 @@ entities:
             letterStyle: {localId: 71}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 16015448320737590222, b: 8325581690259056021}
+            guid: {a: 16663443691435657853, b: 613395581936304784}
             utf8: !<str> T
-            initialPosition: {x: 2572.573, y: -23.51999}
-            position: {x: 2572.573, y: -23.51999}
+            initialPosition: {x: 2433.38, y: -23.51999}
+            position: {x: 2433.38, y: -23.51999}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1063,10 +1063,10 @@ entities:
             letterStyle: {localId: 71}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 6288334957999882516, b: 2065956466235206831}
+            guid: {a: 8884956191281703704, b: 3017458489645565068}
             utf8: !<str> Ế
-            initialPosition: {x: 3103.537, y: 75.60001}
-            position: {x: 3103.537, y: 75.60001}
+            initialPosition: {x: 2964.344, y: 75.60001}
+            position: {x: 2964.344, y: 75.60001}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1075,18 +1075,30 @@ entities:
             letterStyle: {localId: 71}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 8236971256382581131, b: 1170644612544501899}
+            guid: {a: 14141724034028401491, b: 4445488629015861669}
             utf8: !<str> T
-            initialPosition: {x: 3509.452, y: -23.51999}
-            position: {x: 3509.452, y: -23.51999}
+            initialPosition: {x: 3370.259, y: -23.51999}
+            position: {x: 3370.259, y: -23.51999}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
             extraMatrix: {__class: Matrix4x4f, values: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
             instanceColor: {r: 1, g: 1, b: 1, a: 1}
             letterStyle: {localId: 71}
-        str: !<str> DẺO MIỆNG ĂN TẾT
-        richStr: !<str> DẺO MIỆNG ĂN TẾT
+          - __class: Letter
+            name: !<str> ""
+            guid: {a: 1029500695582421879, b: 8305765591044197791}
+            utf8: !<str> "!"
+            initialPosition: {x: 3751.704, y: -25.61993}
+            position: {x: 3751.704, y: -25.61993}
+            rotate: {x: 0, y: 0, z: 0}
+            scale: {x: 1, y: 1}
+            anchor: {x: 0, y: 0}
+            extraMatrix: {__class: Matrix4x4f, values: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
+            instanceColor: {r: 1, g: 1, b: 1, a: 1}
+            letterStyle: {localId: 71}
+        str: !<str> DẺO MIỆNG ĂN TẾT!
+        richStr: !<str> DẺO MIỆNG ĂN TẾT!
         typeSettingParam: {localId: 74}
         canvas: {localId: 75}
         globalBackground: {localId: 76}
@@ -1178,7 +1190,7 @@ entities:
     name: !<str> ModeLabel
     guid: {a: 16736839493190899397, b: 7680759281771169437}
     scene: {localId: 1}
-    selfvisible: true
+    selfvisible: false
     components:
       - {localId: 27}
       - __class: Text
@@ -1200,10 +1212,10 @@ entities:
             _glowVAngle: 0
             _horizontalAlignment: 1
             _inAnimationAssetID: !<str> ""
-            _inner_input: !<str> Chạm để bắt đầu
+            _inner_input: !<str> CHẠM ĐỂ BẮT ĐẦU
             _lineBreakType: 1
             _loopAnimationAssetID: !<str> ""
-            _maxInputWords: 50
+            _maxInputWords: 0
             _outAnimationAssetID: !<str> ""
             _tabType: 0
             _textAdaptiveCanvasEnabled: false
@@ -1224,10 +1236,10 @@ entities:
         letters:
           - __class: Letter
             name: !<str> ""
-            guid: {a: 3481041410912370853, b: 14710745945413085097}
+            guid: {a: 10181683476678300275, b: 12338386391493083787}
             utf8: !<str> C
-            initialPosition: {x: -1625.819, y: 21.12}
-            position: {x: -1625.819, y: 21.12}
+            initialPosition: {x: -1898.673, y: -18.24002}
+            position: {x: -1898.673, y: -18.24002}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1236,10 +1248,10 @@ entities:
             letterStyle: {localId: 77}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 4921322840261262303, b: 9814836630577555893}
-            utf8: !<str> h
-            initialPosition: {x: -1323.243, y: 21.35999}
-            position: {x: -1323.243, y: 21.35999}
+            guid: {a: 12631542537158001894, b: 11949826520784809888}
+            utf8: !<str> H
+            initialPosition: {x: -1563.218, y: -18.00003}
+            position: {x: -1563.218, y: -18.00003}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1248,10 +1260,10 @@ entities:
             letterStyle: {localId: 77}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 452824337199147828, b: 5219088966720468643}
-            utf8: !<str> ạ
-            initialPosition: {x: -1065.022, y: -72}
-            position: {x: -1065.022, y: -72}
+            guid: {a: 4269931214284084218, b: 17317492824557620409}
+            utf8: !<str> Ạ
+            initialPosition: {x: -1239.154, y: -68.88}
+            position: {x: -1239.154, y: -68.88}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1260,10 +1272,10 @@ entities:
             letterStyle: {localId: 77}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 11403851112741296639, b: 11619887404959776700}
-            utf8: !<str> m
-            initialPosition: {x: -740.6765, y: -21.12003}
-            position: {x: -740.6765, y: -21.12003}
+            guid: {a: 4200133028190055602, b: 8718399900180415669}
+            utf8: !<str> M
+            initialPosition: {x: -874.7633, y: -18.00003}
+            position: {x: -874.7633, y: -18.00003}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1272,10 +1284,10 @@ entities:
             letterStyle: {localId: 77}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 13569089537784418974, b: 5737576875649854906}
+            guid: {a: 12631730488547629319, b: 9848645337666424705}
             utf8: !<str> " "
-            initialPosition: {x: -490.2383, y: -24.72}
-            position: {x: -490.2383, y: -24.72}
+            initialPosition: {x: -619.1697, y: -64.08002}
+            position: {x: -619.1697, y: -64.08002}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1284,10 +1296,10 @@ entities:
             letterStyle: {localId: 77}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 11479355192325602118, b: 16722232319124548508}
-            utf8: !<str> đ
-            initialPosition: {x: -288.3054, y: 18.48}
-            position: {x: -288.3054, y: 18.48}
+            guid: {a: 10686806622395108332, b: 1182502173568547202}
+            utf8: !<str> Đ
+            initialPosition: {x: -410.0371, y: -18.00003}
+            position: {x: -410.0371, y: -18.00003}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1296,10 +1308,10 @@ entities:
             letterStyle: {localId: 77}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 13350760587546045992, b: 10546088204118561450}
-            utf8: !<str> ể
-            initialPosition: {x: -25.65579, y: 47.99998}
-            position: {x: -25.65579, y: 47.99998}
+            guid: {a: 9460917800103329158, b: 17606824006073641630}
+            utf8: !<str> Ể
+            initialPosition: {x: -94.01105, y: 50.87997}
+            position: {x: -94.01105, y: 50.87997}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1308,10 +1320,10 @@ entities:
             letterStyle: {localId: 77}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 12773938263607053375, b: 10103584031734597813}
+            guid: {a: 11983187557063093258, b: 15148175150222108048}
             utf8: !<str> " "
-            initialPosition: {x: 154.418, y: -24.72}
-            position: {x: 154.418, y: -24.72}
+            initialPosition: {x: 64.46533, y: -64.08002}
+            position: {x: 64.46533, y: -64.08002}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1320,10 +1332,10 @@ entities:
             letterStyle: {localId: 77}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 11406318057142580074, b: 13524257553700850338}
-            utf8: !<str> b
-            initialPosition: {x: 352.0309, y: 18.48}
-            position: {x: 352.0309, y: 18.48}
+            guid: {a: 10541070666395234740, b: 7614715192561876400}
+            utf8: !<str> B
+            initialPosition: {x: 274.3185, y: -18.00003}
+            position: {x: 274.3185, y: -18.00003}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1332,10 +1344,10 @@ entities:
             letterStyle: {localId: 77}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 4200269263403084388, b: 15506944613121889686}
-            utf8: !<str> ắ
-            initialPosition: {x: 617.0804, y: 40.31999}
-            position: {x: 617.0804, y: 40.31999}
+            guid: {a: 7155408041891991459, b: 2688637783263714214}
+            utf8: !<str> Ắ
+            initialPosition: {x: 571.8799, y: 45.83997}
+            position: {x: 571.8799, y: 45.83997}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1344,10 +1356,10 @@ entities:
             letterStyle: {localId: 77}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 17027321753426892458, b: 13186745435842907796}
-            utf8: !<str> t
-            initialPosition: {x: 825.9865, y: 15.12}
-            position: {x: 825.9865, y: 15.12}
+            guid: {a: 8811025575749544064, b: 18057521865742224297}
+            utf8: !<str> T
+            initialPosition: {x: 866.6708, y: -18.00003}
+            position: {x: 866.6708, y: -18.00003}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1356,10 +1368,10 @@ entities:
             letterStyle: {localId: 77}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 13711444860523783816, b: 11938363284556047238}
+            guid: {a: 13641069130305691193, b: 14194769578789595567}
             utf8: !<str> " "
-            initialPosition: {x: 960.9878, y: -24.72}
-            position: {x: 960.9878, y: -24.72}
+            initialPosition: {x: 1053.938, y: -64.08002}
+            position: {x: 1053.938, y: -64.08002}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1368,10 +1380,10 @@ entities:
             letterStyle: {localId: 77}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 8741426944363453570, b: 5650268690509480576}
-            utf8: !<str> đ
-            initialPosition: {x: 1162.921, y: 18.48}
-            position: {x: 1162.921, y: 18.48}
+            guid: {a: 8380435667973744232, b: 5044107132730529167}
+            utf8: !<str> Đ
+            initialPosition: {x: 1263.071, y: -18.00003}
+            position: {x: 1263.071, y: -18.00003}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1380,10 +1392,10 @@ entities:
             letterStyle: {localId: 77}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 6723096224809721599, b: 9299148706478403750}
-            utf8: !<str> ầ
-            initialPosition: {x: 1412.13, y: 34.08}
-            position: {x: 1412.13, y: 34.08}
+            guid: {a: 15007827449856590946, b: 6603359338846051215}
+            utf8: !<str> Ầ
+            initialPosition: {x: 1591.336, y: 36.23999}
+            position: {x: 1591.336, y: 36.23999}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
@@ -1392,18 +1404,18 @@ entities:
             letterStyle: {localId: 77}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 10972965290899290278, b: 18274324563919976585}
-            utf8: !<str> u
-            initialPosition: {x: 1674.556, y: -26.88002}
-            position: {x: 1674.556, y: -26.88002}
+            guid: {a: 7513577192702665623, b: 6107217401780566656}
+            utf8: !<str> U
+            initialPosition: {x: 1912.527, y: -22.08005}
+            position: {x: 1912.527, y: -22.08005}
             rotate: {x: 0, y: 0, z: 0}
             scale: {x: 1, y: 1}
             anchor: {x: 0, y: 0}
             extraMatrix: {__class: Matrix4x4f, values: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
             instanceColor: {r: 1, g: 1, b: 1, a: 1}
             letterStyle: {localId: 77}
-        str: !<str> Chạm để bắt đầu
-        richStr: !<str> Chạm để bắt đầu
+        str: !<str> CHẠM ĐỂ BẮT ĐẦU
+        richStr: !<str> CHẠM ĐỂ BẮT ĐẦU
         typeSettingParam: {localId: 80}
         canvas: {localId: 81}
         globalBackground: {localId: 82}
@@ -1528,7 +1540,7 @@ entities:
             _inner_input: !<str> 15s
             _lineBreakType: 1
             _loopAnimationAssetID: !<str> ""
-            _maxInputWords: 50
+            _maxInputWords: 0
             _outAnimationAssetID: !<str> ""
             _tabType: 0
             _textAdaptiveCanvasEnabled: false
@@ -1747,7 +1759,7 @@ entities:
             _inner_input: !<str> P
             _lineBreakType: 1
             _loopAnimationAssetID: !<str> ""
-            _maxInputWords: 50
+            _maxInputWords: 0
             _outAnimationAssetID: !<str> ""
             _tabType: 0
             _textAdaptiveCanvasEnabled: false
@@ -1896,7 +1908,7 @@ entities:
             _inner_input: !<str> "?"
             _lineBreakType: 1
             _loopAnimationAssetID: !<str> ""
-            _maxInputWords: 50
+            _maxInputWords: 0
             _outAnimationAssetID: !<str> ""
             _tabType: 0
             _textAdaptiveCanvasEnabled: false
@@ -2045,7 +2057,7 @@ entities:
             _inner_input: !<str> "?"
             _lineBreakType: 1
             _loopAnimationAssetID: !<str> ""
-            _maxInputWords: 50
+            _maxInputWords: 0
             _outAnimationAssetID: !<str> ""
             _tabType: 0
             _textAdaptiveCanvasEnabled: false
@@ -2240,7 +2252,7 @@ entities:
             _inner_input: !<str> P
             _lineBreakType: 1
             _loopAnimationAssetID: !<str> ""
-            _maxInputWords: 50
+            _maxInputWords: 0
             _outAnimationAssetID: !<str> ""
             _tabType: 0
             _textAdaptiveCanvasEnabled: false
@@ -2343,7 +2355,7 @@ entities:
             _inner_input: !<str> ""
             _lineBreakType: 1
             _loopAnimationAssetID: !<str> ""
-            _maxInputWords: 50
+            _maxInputWords: 0
             _outAnimationAssetID: !<str> ""
             _tabType: 0
             _textAdaptiveCanvasEnabled: false
@@ -2760,10 +2772,10 @@ entities:
             _glowVAngle: 0
             _horizontalAlignment: 1
             _inAnimationAssetID: !<str> ""
-            _inner_input: !<str> Khớp từ khóa 0/3
+            _inner_input: !<str> Dẻo miệng hết ý! · 0/3
             _lineBreakType: 1
             _loopAnimationAssetID: !<str> ""
-            _maxInputWords: 50
+            _maxInputWords: 0
             _outAnimationAssetID: !<str> ""
             _tabType: 0
             _textAdaptiveCanvasEnabled: false
@@ -2784,8 +2796,8 @@ entities:
         letters:
           - __class: Letter
             name: !<str> ""
-            guid: {a: 4633564405328966673, b: 2320449423451270584}
-            utf8: !<str> K
+            guid: {a: 524836800780714298, b: 984872450004335773}
+            utf8: !<str> D
             initialPosition: {x: 0, y: 0}
             position: {x: 0, y: 0}
             rotate: {x: 0, y: 0, z: 0}
@@ -2796,8 +2808,8 @@ entities:
             letterStyle: {localId: 119}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 14719964011932311099, b: 33936113985909124}
-            utf8: !<str> h
+            guid: {a: 7226649349469456125, b: 16032415068780266645}
+            utf8: !<str> ẻ
             initialPosition: {x: 0, y: 0}
             position: {x: 0, y: 0}
             rotate: {x: 0, y: 0, z: 0}
@@ -2808,8 +2820,8 @@ entities:
             letterStyle: {localId: 119}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 11979711111654870515, b: 10285852114485880240}
-            utf8: !<str> ớ
+            guid: {a: 10828428667985993914, b: 17366651197957620407}
+            utf8: !<str> o
             initialPosition: {x: 0, y: 0}
             position: {x: 0, y: 0}
             rotate: {x: 0, y: 0, z: 0}
@@ -2820,19 +2832,7 @@ entities:
             letterStyle: {localId: 119}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 14071953092132187340, b: 12135845551700952997}
-            utf8: !<str> p
-            initialPosition: {x: 0, y: 0}
-            position: {x: 0, y: 0}
-            rotate: {x: 0, y: 0, z: 0}
-            scale: {x: 1, y: 1}
-            anchor: {x: 0, y: 0}
-            extraMatrix: {__class: Matrix4x4f, values: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
-            instanceColor: {r: 1, g: 1, b: 1, a: 1}
-            letterStyle: {localId: 119}
-          - __class: Letter
-            name: !<str> ""
-            guid: {a: 14938247949554282175, b: 381007726365767606}
+            guid: {a: 18178678873636860181, b: 200120574160043918}
             utf8: !<str> " "
             initialPosition: {x: 0, y: 0}
             position: {x: 0, y: 0}
@@ -2844,7 +2844,103 @@ entities:
             letterStyle: {localId: 119}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 3261648053102412777, b: 16166135537011809183}
+            guid: {a: 5426652266487792782, b: 10560534593397021624}
+            utf8: !<str> m
+            initialPosition: {x: 0, y: 0}
+            position: {x: 0, y: 0}
+            rotate: {x: 0, y: 0, z: 0}
+            scale: {x: 1, y: 1}
+            anchor: {x: 0, y: 0}
+            extraMatrix: {__class: Matrix4x4f, values: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
+            instanceColor: {r: 1, g: 1, b: 1, a: 1}
+            letterStyle: {localId: 119}
+          - __class: Letter
+            name: !<str> ""
+            guid: {a: 17747200782963994391, b: 8553042044131050120}
+            utf8: !<str> i
+            initialPosition: {x: 0, y: 0}
+            position: {x: 0, y: 0}
+            rotate: {x: 0, y: 0, z: 0}
+            scale: {x: 1, y: 1}
+            anchor: {x: 0, y: 0}
+            extraMatrix: {__class: Matrix4x4f, values: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
+            instanceColor: {r: 1, g: 1, b: 1, a: 1}
+            letterStyle: {localId: 119}
+          - __class: Letter
+            name: !<str> ""
+            guid: {a: 14864233337319230662, b: 6420587045984640671}
+            utf8: !<str> ệ
+            initialPosition: {x: 0, y: 0}
+            position: {x: 0, y: 0}
+            rotate: {x: 0, y: 0, z: 0}
+            scale: {x: 1, y: 1}
+            anchor: {x: 0, y: 0}
+            extraMatrix: {__class: Matrix4x4f, values: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
+            instanceColor: {r: 1, g: 1, b: 1, a: 1}
+            letterStyle: {localId: 119}
+          - __class: Letter
+            name: !<str> ""
+            guid: {a: 11189322572408372822, b: 17815060386223903395}
+            utf8: !<str> n
+            initialPosition: {x: 0, y: 0}
+            position: {x: 0, y: 0}
+            rotate: {x: 0, y: 0, z: 0}
+            scale: {x: 1, y: 1}
+            anchor: {x: 0, y: 0}
+            extraMatrix: {__class: Matrix4x4f, values: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
+            instanceColor: {r: 1, g: 1, b: 1, a: 1}
+            letterStyle: {localId: 119}
+          - __class: Letter
+            name: !<str> ""
+            guid: {a: 1102445481949807899, b: 14320500665070497414}
+            utf8: !<str> g
+            initialPosition: {x: 0, y: 0}
+            position: {x: 0, y: 0}
+            rotate: {x: 0, y: 0, z: 0}
+            scale: {x: 1, y: 1}
+            anchor: {x: 0, y: 0}
+            extraMatrix: {__class: Matrix4x4f, values: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
+            instanceColor: {r: 1, g: 1, b: 1, a: 1}
+            letterStyle: {localId: 119}
+          - __class: Letter
+            name: !<str> ""
+            guid: {a: 11692186778940927626, b: 2227327786739185034}
+            utf8: !<str> " "
+            initialPosition: {x: 0, y: 0}
+            position: {x: 0, y: 0}
+            rotate: {x: 0, y: 0, z: 0}
+            scale: {x: 1, y: 1}
+            anchor: {x: 0, y: 0}
+            extraMatrix: {__class: Matrix4x4f, values: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
+            instanceColor: {r: 1, g: 1, b: 1, a: 1}
+            letterStyle: {localId: 119}
+          - __class: Letter
+            name: !<str> ""
+            guid: {a: 6288828688996646562, b: 7545281050926409124}
+            utf8: !<str> h
+            initialPosition: {x: 0, y: 0}
+            position: {x: 0, y: 0}
+            rotate: {x: 0, y: 0, z: 0}
+            scale: {x: 1, y: 1}
+            anchor: {x: 0, y: 0}
+            extraMatrix: {__class: Matrix4x4f, values: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
+            instanceColor: {r: 1, g: 1, b: 1, a: 1}
+            letterStyle: {localId: 119}
+          - __class: Letter
+            name: !<str> ""
+            guid: {a: 16235341235467919073, b: 4072108037291429556}
+            utf8: !<str> ế
+            initialPosition: {x: 0, y: 0}
+            position: {x: 0, y: 0}
+            rotate: {x: 0, y: 0, z: 0}
+            scale: {x: 1, y: 1}
+            anchor: {x: 0, y: 0}
+            extraMatrix: {__class: Matrix4x4f, values: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
+            instanceColor: {r: 1, g: 1, b: 1, a: 1}
+            letterStyle: {localId: 119}
+          - __class: Letter
+            name: !<str> ""
+            guid: {a: 12774721391101235015, b: 9824887276904986248}
             utf8: !<str> t
             initialPosition: {x: 0, y: 0}
             position: {x: 0, y: 0}
@@ -2856,19 +2952,7 @@ entities:
             letterStyle: {localId: 119}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 8450382997837274252, b: 14133964089250314170}
-            utf8: !<str> ừ
-            initialPosition: {x: 0, y: 0}
-            position: {x: 0, y: 0}
-            rotate: {x: 0, y: 0, z: 0}
-            scale: {x: 1, y: 1}
-            anchor: {x: 0, y: 0}
-            extraMatrix: {__class: Matrix4x4f, values: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
-            instanceColor: {r: 1, g: 1, b: 1, a: 1}
-            letterStyle: {localId: 119}
-          - __class: Letter
-            name: !<str> ""
-            guid: {a: 2544211625233019652, b: 11658264477918292121}
+            guid: {a: 670170963311470933, b: 4671127803784808364}
             utf8: !<str> " "
             initialPosition: {x: 0, y: 0}
             position: {x: 0, y: 0}
@@ -2880,8 +2964,8 @@ entities:
             letterStyle: {localId: 119}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 5066114604441524968, b: 16770293426523745954}
-            utf8: !<str> k
+            guid: {a: 6219030290857403707, b: 16541628304881658764}
+            utf8: !<str> ý
             initialPosition: {x: 0, y: 0}
             position: {x: 0, y: 0}
             rotate: {x: 0, y: 0, z: 0}
@@ -2892,8 +2976,8 @@ entities:
             letterStyle: {localId: 119}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 1748723365270867401, b: 7982296513293564045}
-            utf8: !<str> h
+            guid: {a: 10610872461994117086, b: 7276116126897725335}
+            utf8: !<str> "!"
             initialPosition: {x: 0, y: 0}
             position: {x: 0, y: 0}
             rotate: {x: 0, y: 0, z: 0}
@@ -2904,31 +2988,7 @@ entities:
             letterStyle: {localId: 119}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 14648151677720655568, b: 11203411591631673522}
-            utf8: !<str> ó
-            initialPosition: {x: 0, y: 0}
-            position: {x: 0, y: 0}
-            rotate: {x: 0, y: 0, z: 0}
-            scale: {x: 1, y: 1}
-            anchor: {x: 0, y: 0}
-            extraMatrix: {__class: Matrix4x4f, values: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
-            instanceColor: {r: 1, g: 1, b: 1, a: 1}
-            letterStyle: {localId: 119}
-          - __class: Letter
-            name: !<str> ""
-            guid: {a: 6074900326952685738, b: 3174066234667137174}
-            utf8: !<str> a
-            initialPosition: {x: 0, y: 0}
-            position: {x: 0, y: 0}
-            rotate: {x: 0, y: 0, z: 0}
-            scale: {x: 1, y: 1}
-            anchor: {x: 0, y: 0}
-            extraMatrix: {__class: Matrix4x4f, values: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
-            instanceColor: {r: 1, g: 1, b: 1, a: 1}
-            letterStyle: {localId: 119}
-          - __class: Letter
-            name: !<str> ""
-            guid: {a: 7584492751234245103, b: 12961177106450811525}
+            guid: {a: 14215492602591879530, b: 2658205189884382114}
             utf8: !<str> " "
             initialPosition: {x: 0, y: 0}
             position: {x: 0, y: 0}
@@ -2940,7 +3000,31 @@ entities:
             letterStyle: {localId: 119}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 15295213008063248245, b: 13562335108212305283}
+            guid: {a: 4417987902165298851, b: 4580710707873010858}
+            utf8: !<str> ·
+            initialPosition: {x: 0, y: 0}
+            position: {x: 0, y: 0}
+            rotate: {x: 0, y: 0, z: 0}
+            scale: {x: 1, y: 1}
+            anchor: {x: 0, y: 0}
+            extraMatrix: {__class: Matrix4x4f, values: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
+            instanceColor: {r: 1, g: 1, b: 1, a: 1}
+            letterStyle: {localId: 119}
+          - __class: Letter
+            name: !<str> ""
+            guid: {a: 162567875725908697, b: 1587461160394201791}
+            utf8: !<str> " "
+            initialPosition: {x: 0, y: 0}
+            position: {x: 0, y: 0}
+            rotate: {x: 0, y: 0, z: 0}
+            scale: {x: 1, y: 1}
+            anchor: {x: 0, y: 0}
+            extraMatrix: {__class: Matrix4x4f, values: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
+            instanceColor: {r: 1, g: 1, b: 1, a: 1}
+            letterStyle: {localId: 119}
+          - __class: Letter
+            name: !<str> ""
+            guid: {a: 8668387519714099766, b: 8085486618471279242}
             utf8: !<str> 0
             initialPosition: {x: 0, y: 0}
             position: {x: 0, y: 0}
@@ -2952,7 +3036,7 @@ entities:
             letterStyle: {localId: 119}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 15441112341192317444, b: 3456932248772955053}
+            guid: {a: 2758968745492642296, b: 9448260155418941857}
             utf8: !<str> /
             initialPosition: {x: 0, y: 0}
             position: {x: 0, y: 0}
@@ -2964,7 +3048,7 @@ entities:
             letterStyle: {localId: 119}
           - __class: Letter
             name: !<str> ""
-            guid: {a: 9315676891995711897, b: 5073689643862754717}
+            guid: {a: 13350897741076884626, b: 9279808345326508447}
             utf8: !<str> 3
             initialPosition: {x: 0, y: 0}
             position: {x: 0, y: 0}
@@ -2974,8 +3058,8 @@ entities:
             extraMatrix: {__class: Matrix4x4f, values: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
             instanceColor: {r: 1, g: 1, b: 1, a: 1}
             letterStyle: {localId: 119}
-        str: !<str> Khớp từ khóa 0/3
-        richStr: !<str> Khớp từ khóa 0/3
+        str: !<str> Dẻo miệng hết ý! · 0/3
+        richStr: !<str> Dẻo miệng hết ý! · 0/3
         typeSettingParam: {localId: 122}
         canvas: {localId: 123}
         globalBackground: {localId: 124}
@@ -3090,6 +3174,7 @@ entities:
             expectHint: {localId: 126}
             hatRoot: {localId: 12}
             heardPopup: {localId: 127}
+            keywordArmMode: !<str> ALL_RUN
             marker0: {localId: 32}
             marker1: {localId: 34}
             marker2: {localId: 36}
@@ -3112,6 +3197,8 @@ entities:
             titleText: {localId: 25}
             tooth: {localId: 38}
             useTestConfig: true
+            voiceTestHideDecor: false
+            voiceTestMode: false
         enabled: true
         className: !<str> 7dc95199-7530-476f-58ee-893a80fc9c6d
     layer: 0
@@ -3152,7 +3239,7 @@ entities:
             _inner_input: !<str> "Nói: …"
             _lineBreakType: 1
             _loopAnimationAssetID: !<str> ""
-            _maxInputWords: 50
+            _maxInputWords: 0
             _outAnimationAssetID: !<str> ""
             _tabType: 0
             _textAdaptiveCanvasEnabled: false
@@ -3315,7 +3402,7 @@ entities:
             _inner_input: !<str> "✓ Nghe: …"
             _lineBreakType: 1
             _loopAnimationAssetID: !<str> ""
-            _maxInputWords: 50
+            _maxInputWords: 0
             _outAnimationAssetID: !<str> ""
             _tabType: 0
             _textAdaptiveCanvasEnabled: false
@@ -3491,9 +3578,10 @@ config:
   RTInputDeferredCopy: true
 msaa:
   __class: MSAAMode
-  value: NONE
+  value: _4X
 jsScriptSystems:
   - !<str> js/AmazingProRuntime.js
+  - !<str> js/Graph/GraphSystem.js
   - !<str> js/JSAssetSystem.js
   - !<str> js/MultiLangSupport.js
   - !<str> js/AmazingProEditor.js
@@ -4055,15 +4143,15 @@ enablePivotMatrix: false
 name: !<str> ""
 guid: {a: 3334353551697190482, b: 1587880189054803121}
 enabled: true
-localPosition: {x: -0.84375, y: -11.25, z: 0}
+localPosition: {x: -0.84375, y: -7.8125, z: 0}
 localScale: {x: 1, y: 1, z: 1}
 localOrientation: {w: 1, x: 0, y: 0, z: 0}
 parent: {localId: 28}
 mobility:
   __class: Mobility
   value: Dynamic
-anchoredPosition: {x: -27, y: -360}
-sizeDelta: {x: 120, y: 100}
+anchoredPosition: {x: -27, y: -250}
+sizeDelta: {x: 140, y: 110}
 pivot: {x: 0.5, y: 0.5}
 anchors: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
 pixelsPerUnit: 32
@@ -4212,14 +4300,14 @@ enablePivotMatrix: false
 name: !<str> ""
 guid: {a: 16881709500228341679, b: 209259434354470797}
 enabled: true
-localPosition: {x: -0.71875, y: -3.3125, z: 0}
+localPosition: {x: -0.71875, y: -8.75, z: 0}
 localScale: {x: 1, y: 1, z: 1}
 localOrientation: {w: 1, x: 0, y: 0, z: 0}
 parent: {localId: 48}
 mobility:
   __class: Mobility
   value: Dynamic
-anchoredPosition: {x: -23, y: -106}
+anchoredPosition: {x: -23, y: -280}
 sizeDelta: {x: 521, y: 267}
 pivot: {x: 0.5, y: 0.5}
 anchors: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
@@ -4229,15 +4317,15 @@ enablePivotMatrix: false
 name: !<str> ""
 guid: {a: 17890286976293929221, b: 6065223470905031097}
 enabled: true
-localPosition: {x: 0, y: 1.875, z: 0}
+localPosition: {x: 0, y: -0.625, z: 0}
 localScale: {x: 1, y: 1, z: 1}
 localOrientation: {w: 1, x: 0, y: 0, z: 0}
 parent: {localId: 48}
 mobility:
   __class: Mobility
   value: Dynamic
-anchoredPosition: {x: 0, y: 60}
-sizeDelta: {x: 520, y: 44}
+anchoredPosition: {x: 0, y: -20}
+sizeDelta: {x: 520, y: 56}
 pivot: {x: 0.5, y: 0.5}
 anchors: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
 pixelsPerUnit: 32
@@ -5437,7 +5525,7 @@ autoLayoutMaxHeight: -1
 --- !TextCanvas &81
 name: !<str> ""
 guid: {a: 10682999241275284793, b: 5303543836328399276}
-textRect: {x: -4800, y: -249.6, w: 9600, h: 499.2}
+textRect: {x: -4800, y: -288.96, w: 9600, h: 577.92}
 canvasEnabled: true
 canvasColor: {x: 0.05, y: 0.15, z: 0.4, w: 0}
 canvasRoundCornerEnabled: true
@@ -5454,7 +5542,7 @@ targetRTExtraSize: {x: 0, y: 0}
 canvasStyle:
   __class: CanvasStyle
   value: BoundingBox
-pixelTextRect: {x: -4800, y: -249.6, w: 9600, h: 499.2}
+pixelTextRect: {x: -4800, y: -288.96, w: 9600, h: 577.92}
 --- !TextBackground &82
 name: !<str> ""
 guid: {a: 7945422539680929434, b: 4398293836495257244}
@@ -6615,7 +6703,7 @@ paragraphIndent: 0
 isFirstParaIndentEnabled: true
 wordWrapWidth: 15000
 wordWrapHeight: 15000
-canvasWHFixed: {x: 2400, y: 2000}
+canvasWHFixed: {x: 2800, y: 2200}
 typeSettingKind:
   __class: TypesettingKind
   value: HORIZONTAL
@@ -6641,7 +6729,7 @@ wrappingEnabled: true
 autoFontSizeMax: 1000
 autoFontSizeMin: -1
 numberOfLines: 0
-containerSize: {x: 2400, y: 2000}
+containerSize: {x: 2800, y: 2200}
 wrapMode:
   __class: WrappingMode
   value: Wrap
@@ -7103,7 +7191,7 @@ paragraphIndent: 0
 isFirstParaIndentEnabled: true
 wordWrapWidth: 15000
 wordWrapHeight: 15000
-canvasWHFixed: {x: 10400, y: 880}
+canvasWHFixed: {x: 10400, y: 1120}
 typeSettingKind:
   __class: TypesettingKind
   value: HORIZONTAL
@@ -7129,7 +7217,7 @@ wrappingEnabled: true
 autoFontSizeMax: 1000
 autoFontSizeMin: -1
 numberOfLines: 0
-containerSize: {x: 10400, y: 880}
+containerSize: {x: 10400, y: 1120}
 wrapMode:
   __class: WrappingMode
   value: Wrap
@@ -7228,15 +7316,15 @@ enablePivotMatrix: false
 name: !<str> ""
 guid: {a: 14718825150232977051, b: 7504728010120692872}
 enabled: true
-localPosition: {x: -0.84375, y: -12.8125, z: 0}
+localPosition: {x: -0.84375, y: -10.3125, z: 0}
 localScale: {x: 1, y: 1, z: 1}
 localOrientation: {w: 1, x: 0, y: 0, z: 0}
 parent: {localId: 125}
 mobility:
   __class: Mobility
   value: Dynamic
-anchoredPosition: {x: -27, y: -410}
-sizeDelta: {x: 493, y: 40}
+anchoredPosition: {x: -27, y: -330}
+sizeDelta: {x: 560, y: 56}
 pivot: {x: 0.5, y: 0.5}
 anchors: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
 pixelsPerUnit: 32
@@ -7245,15 +7333,15 @@ enablePivotMatrix: true
 name: !<str> ""
 guid: {a: 16017602995303709068, b: 9563775995575206530}
 enabled: true
-localPosition: {x: -0.84375, y: -10.625, z: 0}
+localPosition: {x: -0.84375, y: -13.125, z: 0}
 localScale: {x: 1, y: 1, z: 1}
 localOrientation: {w: 1, x: 0, y: 0, z: 0}
 parent: {localId: 125}
 mobility:
   __class: Mobility
   value: Dynamic
-anchoredPosition: {x: -27, y: -340}
-sizeDelta: {x: 493, y: 75}
+anchoredPosition: {x: -27, y: -420}
+sizeDelta: {x: 560, y: 96}
 pivot: {x: 0.5, y: 0.5}
 anchors: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
 pixelsPerUnit: 32
@@ -7401,7 +7489,7 @@ paragraphIndent: 0
 isFirstParaIndentEnabled: true
 wordWrapWidth: 15000
 wordWrapHeight: 15000
-canvasWHFixed: {x: 9860, y: 800}
+canvasWHFixed: {x: 11200, y: 1120}
 typeSettingKind:
   __class: TypesettingKind
   value: HORIZONTAL
@@ -7427,7 +7515,7 @@ wrappingEnabled: true
 autoFontSizeMax: 1000
 autoFontSizeMin: -1
 numberOfLines: 0
-containerSize: {x: 9860, y: 800}
+containerSize: {x: 11200, y: 1120}
 wrapMode:
   __class: WrappingMode
   value: Wrap
@@ -7645,7 +7733,7 @@ paragraphIndent: 0
 isFirstParaIndentEnabled: true
 wordWrapWidth: 15000
 wordWrapHeight: 15000
-canvasWHFixed: {x: 9860, y: 1500}
+canvasWHFixed: {x: 11200, y: 1920}
 typeSettingKind:
   __class: TypesettingKind
   value: HORIZONTAL
@@ -7671,7 +7759,7 @@ wrappingEnabled: true
 autoFontSizeMax: 1000
 autoFontSizeMin: -1
 numberOfLines: 0
-containerSize: {x: 9860, y: 1500}
+containerSize: {x: 11200, y: 1920}
 wrapMode:
   __class: WrappingMode
   value: Wrap
